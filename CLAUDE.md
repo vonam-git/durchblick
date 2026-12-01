@@ -10,6 +10,7 @@ das Ergebnis in einer Weboberfläche, die sie mit eigenem CSS gestalten.
 1. `entwicklung/PROTOKOLL.md`: was bisher gemacht wurde und welche Punkte noch offen sind
 2. `README.md` und `docs/LEHRPERSONEN.md`: Überblick, Installation, Verteilung an Lernende
 3. `CHANGELOG.md`: Versionen
+4. `entwicklung/UEBERNAHME.md`: Einrichtung auf einem neuen Rechner
 
 ## Protokoll führen (Pflicht)
 

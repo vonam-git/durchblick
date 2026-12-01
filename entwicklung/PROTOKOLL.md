@@ -104,6 +104,16 @@ das Projekt so vorbereiten, dass mit Claude Code weitergearbeitet werden kann.
 - `docs/LEHRPERSONEN.md`: Archiv für Lernende lässt `entwicklung/`, `CLAUDE.md`
   und `.claude/` weg.
 
+## 2026-12-01 20:36 · Anleitung zur Übernahme auf einem anderen Rechner
+
+**Anfrage:** Prompt für Claude Code und Vorbereitung eines anderen Rechners, um das Projekt zu übernehmen.
+
+**Ergebnis**
+
+- `entwicklung/UEBERNAHME.md`: Programme installieren (Git, Python 3.12, Node.js, Claude Code),
+  Repo klonen, Python-Umgebung, Prüfskript, Startprompt für die erste Claude-Code-Sitzung.
+- Commit der vorherigen Sitzung: `9257f77` Arbeitsprotokoll und Übergabe an Claude Code.
+
 ---
 
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):

@@ -18,6 +18,8 @@ gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN
 - [ ] Tool «gamegrab» in eigenem Repo bauen (Anweisung siehe Eintrag 2026-11-10, Teil 3), **nicht** in Durchblick
 - [ ] Prüfen, ob openfootball die Schweizer Super League enthält
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
+- [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
+- [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 
 ---
 
@@ -125,6 +127,25 @@ das Projekt so vorbereiten, dass mit Claude Code weitergearbeitet werden kann.
 - Auf frischem Ubuntu 24.04 ausprobiert: Klonen, venv mit Python 3.12, `scripts/pruefen.sh`
   grün (32 Tests), Server antwortet auf `/api/status`.
 - Commit der vorherigen Sitzung: `3ee414b` Anleitung zur Übernahme auf einem anderen Rechner.
+
+## 2026-12-01 21:08 · Übernahme auf diesem Rechner (Ubuntu, Python 3.14)
+
+**Anfrage:** Projekt auf diesem Rechner übernehmen: Doku lesen, Umgebung prüfen
+(Git, Python, `.venv`, Abhängigkeiten, Node.js), `scripts/pruefen.sh` ausführen,
+Server kurz starten und `/api/status` abfragen, Stand und nächsten Schritt zusammenfassen.
+
+**Ergebnis**
+
+- `develop` ist aktuell mit `origin/develop`, Arbeitsverzeichnis sauber.
+- Python 3.14.4 (System und `.venv`), Node.js 24.22.3, tkinter vorhanden.
+  Alle Pakete aus `requirements-dev.txt` waren schon installiert, nichts geändert.
+- `scripts/pruefen.sh` grün: 32 Tests, ZIP-Rundlauf, bandit, pip-audit ohne Befund.
+  Einzige Warnung: Starlette meldet, dass `httpx` im TestClient veraltet ist (`httpx2`).
+- Server startet, `/api/status` antwortet mit 200 (Version 2.1; keine Verbindung,
+  weil auf diesem Rechner kein MySQL läuft, wie erwartet).
+- Hinweis: Python 3.14 liegt ausserhalb des offiziell unterstützten Bereichs 3.9–3.13
+  (CI prüft nur 3.9 und 3.13), läuft aber.
+- Commit der vorherigen Sitzung: `644ea35` Übernahme auf Ubuntu 24.04.
 
 ---
 

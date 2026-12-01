@@ -95,3 +95,162 @@ def test_ensure_data_dir_installed(tmp_path, monkeypatch):
 def test_ensure_data_dir_dev_mode_noop(monkeypatch):
     monkeypatch.setattr(db, "DATA_DIR", db.APP_DIR)
     assert db.ensure_data_dir() == db.APP_DIR
+
+
+# ---------------------------------------------------------------------------
+# Weitere DBMS: SQL Server, Oracle, Firebird
+# ---------------------------------------------------------------------------
+
+@pytest.mark.parametrize("dsn, erwartet", [
+    ("DBI:MSSQL:database=m141;host=sql;port=1444",
+     {"driver": "mssql", "host": "sql", "port": 1444, "database": "m141"}),
+    ("DBI:sqlserver:database=m141;server=sql",
+     {"driver": "mssql", "host": "sql", "port": 0, "database": "m141"}),
+    ("DBI:Oracle:service=pdb_m141;host=ora;port=1522",
+     {"driver": "oracle", "host": "ora", "port": 1522, "database": "", "service": "pdb_m141"}),
+    ("DBI:Oracle:sid=FREE;host=ora",
+     {"driver": "oracle", "host": "ora", "port": 0, "database": "", "sid": "FREE"}),
+    ("DBI:Oracle://ora:1521/pdb_m141",
+     {"driver": "oracle", "host": "localhost", "port": 0, "database": "//ora:1521/pdb_m141", "easy": True}),
+    ("DBI:Firebird:db=/data/m141.fdb;host=fb",
+     {"driver": "firebird", "host": "fb", "port": 0, "database": "/data/m141.fdb"}),
+])
+def test_parse_dsn_weitere(dsn, erwartet):
+    assert db.parse_dsn(dsn) == erwartet
+
+
+def test_parse_dsn_unbekannt_nennt_alle():
+    with pytest.raises(ValueError, match="Oracle, Firebird"):
+        db.parse_dsn("DBI:informix:database=x")
+
+
+@pytest.mark.parametrize("drv, sql, erwartet", [
+    ("mysql", "select * from t where p like '%?%' and a = ?",
+     "select * from t where p like '%%?%%' and a = %s"),
+    ("mssql", "select top (?) path from t where p like ?", "select top (%s) path from t where p like %s"),
+    ("oracle", "select path from t where p like ? fetch first ? rows only;",
+     "select path from t where p like :1 fetch first :2 rows only"),
+    ("oracle", "select 'a?b', \"x?\" from dual where c = ?", "select 'a?b', \"x?\" from dual where c = :1"),
+    ("oracle", "select 'it''s ?' from dual where c = ?", "select 'it''s ?' from dual where c = :1"),
+    ("firebird", "select path from t where p like ? rows ?;", "select path from t where p like ? rows ?"),
+    ("pg", "select 1 -- was ist 100%?\nwhere a = ?", "select 1 -- was ist 100%%?\nwhere a = %s"),
+])
+def test_prepare_sql_dialekte(drv, sql, erwartet):
+    assert db.prepare_sql(sql, drv, True) == erwartet
+
+
+def test_prepare_sql_ohne_parameter_unveraendert():
+    assert db.prepare_sql("select '100%' from t;", "mysql", False) == "select '100%' from t;"
+    assert db.prepare_sql("select 1 from dual;", "oracle", False) == "select 1 from dual"
+
+
+def test_merge_ist_schreibend():
+    assert db.is_write("MERGE into Tag t using (select 1 from dual) s on (1=1)")
+
+
+class _FakeConn:
+    def __init__(self):
+        self.executed = []
+
+    def cursor(self):
+        conn = self
+
+        class Cur:
+            def execute(self, sql, params=None):
+                conn.executed.append(sql)
+
+            def close(self):
+                pass
+        return Cur()
+
+
+class _FakeModul:
+    """Nimmt connect(...)-Argumente entgegen und gibt eine Dummy-Verbindung zurück."""
+
+    def __init__(self):
+        self.seen = {}
+        self.conn = _FakeConn()
+
+    def connect(self, *args, **kw):
+        self.seen.update(kw)
+        return self.conn
+
+
+def _mit_fake(monkeypatch, name):
+    fake = _FakeModul()
+    monkeypatch.setitem(__import__("sys").modules, name, fake)
+    monkeypatch.delenv(db.PASS_ENV, raising=False)
+    return fake
+
+
+def test_connect_mssql(monkeypatch):
+    fake = _mit_fake(monkeypatch, "pymssql")
+    _, drv = db.connect({"db": {"dsn": "DBI:MSSQL:database=m141;host=sql", "user": "u", "pass": "p"}})
+    assert drv == "mssql"
+    assert fake.seen["server"] == "sql" and fake.seen["port"] == "1433"
+    assert fake.seen["database"] == "m141" and fake.seen["password"] == "p"
+    assert fake.conn.executed == ["SET TEXTSIZE 2147483647"]
+
+
+def test_connect_oracle_service_sid_und_kurzform(monkeypatch):
+    fake = _mit_fake(monkeypatch, "oracledb")
+
+    class Defaults:
+        fetch_lobs = True
+    fake.defaults = Defaults()
+    fake.makedsn = lambda host, port, sid=None: f"SID:{host}:{port}:{sid}"
+    cfg = {"db": {"dsn": "DBI:Oracle:service=pdb_m141;host=ora", "user": "u", "pass": "p"}}
+    _, drv = db.connect(cfg)
+    assert drv == "oracle" and fake.seen["dsn"] == "ora:1521/pdb_m141"
+    assert fake.defaults.fetch_lobs is False
+    cfg["db"]["dsn"] = "DBI:Oracle:sid=FREE;host=ora;port=1600"
+    db.connect(cfg)
+    assert fake.seen["dsn"] == "SID:ora:1600:FREE"
+    cfg["db"]["dsn"] = "DBI:Oracle://ora:1521/pdb_m141"
+    db.connect(cfg)
+    assert fake.seen["dsn"] == "ora:1521/pdb_m141"
+    cfg["db"]["dsn"] = "DBI:Oracle:host=ora"
+    with pytest.raises(ValueError, match="Dienstname"):
+        db.connect(cfg)
+
+
+def test_connect_firebird(monkeypatch):
+    fake = _mit_fake(monkeypatch, "firebirdsql")
+    db.connect({"db": {"dsn": "DBI:Firebird:database=/d/m.fdb;host=fb", "user": "SYSDBA", "pass": "p"}})
+    assert fake.seen["database"] == "/d/m.fdb" and fake.seen["port"] == 3050
+    assert fake.seen["charset"] == "UTF8"
+    with pytest.raises(ValueError, match="Datenbankdatei"):
+        db.connect({"db": {"dsn": "DBI:Firebird:host=fb", "user": "u", "pass": "p"}})
+
+
+def test_fehlendes_modul_verstaendlich(monkeypatch):
+    monkeypatch.setitem(__import__("sys").modules, "oracledb", None)
+    with pytest.raises(RuntimeError, match="oracledb"):
+        db.connect({"db": {"dsn": "DBI:Oracle:service=x;host=h", "user": "u", "pass": "p"}})
+
+
+def test_run_query_spaltennamen_klein_bei_oracle():
+    class Cur:
+        description = [("DIGEST",), ("PATH",)]
+
+        def execute(self, sql, params=None):
+            self.sql, self.params = sql, params
+
+        def fetchall(self):
+            return [("abc", "/x")]
+
+        def close(self):
+            pass
+
+    cur = Cur()
+
+    class Conn:
+        def cursor(self):
+            return cur
+
+        def commit(self):
+            pass
+
+    cols, rows = db.run_query("select digest, path from t where p like ?;", ["%"], (Conn(), "oracle"))
+    assert cols == ["digest", "path"] and rows == [("abc", "/x")]
+    assert cur.sql == "select digest, path from t where p like :1" and cur.params == ["%"]

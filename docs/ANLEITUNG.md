@@ -22,7 +22,7 @@ Diese Anleitung führt dich Schritt für Schritt von deinen eigenen Rohdaten bis
 
 ## 0. Installieren und starten
 
-**Windows:** `Durchblick-Setup-2.1.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
+**Windows:** `Durchblick-Setup-2.2.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
 
 **macOS / Linux:** Repository herunterladen und `Durchblick-starten.command` doppelklicken (siehe [README](../README.md#installation)).
 
@@ -178,6 +178,17 @@ IGNORE 1 LINES;
 .import --csv --skip 1 datensatz_Anna_Beispiel.csv Rohdaten
 ```
 
+**SQL Server** (Datei liegt auf dem DB-Server):
+
+```sql
+BULK INSERT Rohdaten FROM 'C:\Temp\datensatz_Anna_Beispiel.csv'
+WITH (FORMAT = 'CSV', FIRSTROW = 2, CODEPAGE = '65001', FIELDQUOTE = '"', ROWTERMINATOR = '0x0d0a');
+```
+
+**Oracle:** mit dem SQL\*Loader (`sqlldr`) und einer Steuerdatei (`.ctl`). Spalten wie `size`, `mode`, `uid`, `user` sind in Oracle reserviert und brauchen Anführungszeichen (`"size"`). `encoded_data` als `clob`.
+
+**Firebird:** hat keinen eingebauten CSV-Import. Am einfachsten importierst du mit DBeaver (Rechtsklick auf die Tabelle → *Daten importieren* → CSV).
+
 Kontrolle: `SELECT count(*) FROM Rohdaten;` muss gleich viele Zeilen liefern, wie die CSV-Prüfung «Datensätze» angezeigt hat.
 
 ---
@@ -188,7 +199,7 @@ Kontrolle: `SELECT count(*) FROM Rohdaten;` muss gleich viele Zeilen liefern, wi
    **Tipp:** Zuerst **«Persönliche Kopie anlegen»** klicken. Dann steht dein Passwort in `durchblick.conf.local.yml`, die nie ins Repository gelangt.
 2. Speichern (Strg+S / Cmd+S).
 3. Reiter **Prüfen** → «Verbindung testen» und «Alle Queries prüfen».
-4. Queries an dein Schema anpassen, bis überall **OK** steht.
+4. Queries an dein Schema anpassen, bis überall **OK** steht. Die mitgelieferten Queries sind für MariaDB / MySQL. Für SQL Server, Oracle, Firebird, PostgreSQL und SQLite zeigen die Kommentare in der Config, was du ändern musst (z.B. `fetch first ? rows only` statt `limit ?`).
 5. In der Weboberfläche alle Reiter durchgehen: **keine Emojis mehr = geschafft!** 🎉
 
 Für die **Galerie** brauchst du die Query `gallery.sql_gallery_bind`. Sie muss `digest`, `path` und am besten `type` liefern. Angezeigt werden Bilder, Videoclips (spielen beim Darüberfahren) und Audio:

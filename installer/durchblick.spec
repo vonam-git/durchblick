@@ -19,7 +19,9 @@ datas = [
     (str(ROOT / "installer" / "durchblick.png"), "installer"),
 ]
 # uvicorn lädt Teile dynamisch, darum alles mitnehmen
-hidden = collect_submodules("uvicorn") + ["pymysql", "psycopg2", "pyodbc", "sqlite3", "yaml"]
+hidden = (collect_submodules("uvicorn") + collect_submodules("oracledb") + collect_submodules("firebirdsql")
+          + collect_submodules("pymssql") + collect_submodules("pymysql")
+          + ["cryptography", "psycopg2", "pyodbc", "sqlite3", "yaml"])
 excludes = ["matplotlib", "numpy", "pandas", "PIL", "pytest", "IPython"]
 
 panel_a = Analysis([str(ROOT / "durchblick_panel.py")], pathex=[str(ROOT)], datas=datas,

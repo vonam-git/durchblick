@@ -59,10 +59,26 @@ DRIVERS = {
     "mysql": "mysql", "mariadb": "mysql",
     "pg": "pg", "postgres": "pg", "postgresql": "pg",
     "sqlite": "sqlite", "sqlite3": "sqlite",
+    "mssql": "mssql", "sqlserver": "mssql",
+    "oracle": "oracle",
+    "firebird": "firebird", "fb": "firebird",
     "odbc": "odbc",
 }
+# Anzeigename und Python-Modul je Treiber (für Meldungen und das Control Panel)
+DRIVER_INFO = {
+    "mysql": ("MariaDB / MySQL", "pymysql"),
+    "pg": ("PostgreSQL", "psycopg2"),
+    "sqlite": ("SQLite", "sqlite3"),
+    "mssql": ("SQL Server", "pymssql"),
+    "oracle": ("Oracle", "oracledb"),
+    "firebird": ("Firebird", "firebirdsql"),
+    "odbc": ("ODBC", "pyodbc"),
+}
+DEFAULT_PORTS = {"mysql": 3306, "pg": 5432, "mssql": 1433, "oracle": 1521, "firebird": 3050}
+# Platzhalter-Stil des Treibers: «?» bleibt, «%s» (format) oder «:1, :2 …» (numeric)
+PARAM_STYLE = {"mysql": "format", "pg": "format", "mssql": "format", "oracle": "numeric"}
 WRITE_PREFIXES = ("insert", "update", "delete", "drop", "alter", "create",
-                  "replace", "truncate")
+                  "replace", "truncate", "merge", "upsert")
 
 
 class ConfigError(Exception):
@@ -183,11 +199,17 @@ def parse_dsn(dsn: str) -> dict:
                          "Erwartet: DBI:treiber:schlüssel=wert;schlüssel=wert")
     name = parts[1].strip().lower()
     if name not in DRIVERS:
-        raise ValueError(f"Unbekannter Treiber «{parts[1]}». Erlaubt: mysql, Pg, SQLite, ODBC.")
+        raise ValueError(f"Unbekannter Treiber «{parts[1]}». "
+                         "Erlaubt: mysql, Pg, SQLite, MSSQL, Oracle, Firebird, ODBC.")
     result = {"driver": DRIVERS[name], "host": "localhost", "port": 0, "database": ""}
     rest = parts[2].strip()
     if result["driver"] == "odbc":
         result["database"] = rest  # bei ODBC ist der Rest der DSN-Name
+        return result
+    if result["driver"] == "oracle" and "=" not in rest:
+        # Kurzform (Easy Connect): DBI:Oracle://host:1521/dienst oder host/dienst
+        result["database"] = rest
+        result["easy"] = True
         return result
     for pair in rest.split(";"):
         if "=" not in pair:
@@ -199,9 +221,13 @@ def parse_dsn(dsn: str) -> dict:
                 result["port"] = int(value)
             except ValueError:
                 raise ValueError(f"Ungültiger Port: «{value}»")
-        elif key in ("database", "dbname"):
+        elif key in ("database", "dbname", "db"):
             result["database"] = value
-        elif key == "host":
+        elif key in ("service", "service_name"):
+            result["service"] = value
+        elif key == "sid":
+            result["sid"] = value
+        elif key in ("host", "server", "hostname"):
             result["host"] = value
     return result
 
@@ -214,16 +240,17 @@ def connect(cfg: dict = None):
     user = str(dbc.get("user") or "")
     password = os.environ.get(PASS_ENV) or str(dbc.get("pass") or "")
     drv = p["driver"]
+    port = p["port"] or DEFAULT_PORTS.get(drv, 0)
     try:
         if drv == "mysql":
             import pymysql
-            conn = pymysql.connect(host=p["host"], port=p["port"] or 3306, user=user,
+            conn = pymysql.connect(host=p["host"], port=port, user=user,
                                    password=password, database=p["database"],
                                    charset="utf8mb4", connect_timeout=TIMEOUT)
         elif drv == "pg":
             import psycopg2
             conn = psycopg2.connect(dbname=p["database"], user=user, password=password,
-                                    host=p["host"], port=p["port"] or 5432,
+                                    host=p["host"], port=port,
                                     connect_timeout=TIMEOUT)
         elif drv == "sqlite":
             import sqlite3
@@ -231,6 +258,36 @@ def connect(cfg: dict = None):
             if path != ":memory:" and not Path(path).exists():
                 raise FileNotFoundError(f"SQLite-Datei nicht gefunden: {path}")
             conn = sqlite3.connect(path, timeout=TIMEOUT)
+        elif drv == "mssql":
+            import pymssql
+            conn = pymssql.connect(server=p["host"], port=str(port), user=user,
+                                   password=password, database=p["database"],
+                                   login_timeout=TIMEOUT, charset="UTF-8")
+            # Sonst kürzt FreeTDS lange Texte (varchar(max)) auf 64 KB
+            cur = conn.cursor()
+            cur.execute("SET TEXTSIZE 2147483647")
+            cur.close()
+        elif drv == "oracle":
+            import oracledb
+            oracledb.defaults.fetch_lobs = False  # CLOB direkt als Text liefern
+            if p.get("easy"):
+                target = p["database"].lstrip("/")
+            elif p.get("sid"):
+                target = oracledb.makedsn(p["host"], port, sid=p["sid"])
+            else:
+                service = p.get("service") or p["database"]
+                if not service:
+                    raise ValueError("Oracle: Dienstname fehlt (service=… oder database=…)")
+                target = f"{p['host']}:{port}/{service}"
+            conn = oracledb.connect(user=user, password=password, dsn=target,
+                                    tcp_connect_timeout=TIMEOUT)
+        elif drv == "firebird":
+            import firebirdsql
+            if not p["database"]:
+                raise ValueError("Firebird: Datenbankdatei oder Alias fehlt (database=…)")
+            conn = firebirdsql.connect(host=p["host"], port=port, database=p["database"],
+                                       user=user, password=password, charset="UTF8",
+                                       timeout=TIMEOUT)
         else:
             import pyodbc
             conn = pyodbc.connect(f"DSN={p['database']};UID={user};PWD={password}",
@@ -245,10 +302,54 @@ def connect(cfg: dict = None):
 # Queries
 # ---------------------------------------------------------------------------
 
+def _convert_placeholders(sql: str, style: str) -> str:
+    """«?» ausserhalb von Texten, Bezeichnern in Anführungszeichen und Kommentaren
+    ersetzen. style «format»: ? -> %s und % -> %% (überall, auch in Texten, weil der
+    Treiber den ganzen String formatiert). style «numeric»: ? -> :1, :2, …"""
+    out = []
+    i, n, num = 0, len(sql), 0
+    while i < n:
+        c = sql[i]
+        if c in ("'", '"', "`"):
+            j = i + 1
+            while j < n:
+                if sql[j] == c:
+                    if j + 1 < n and sql[j + 1] == c:  # verdoppeltes Zeichen im Text
+                        j += 2
+                        continue
+                    break
+                j += 1
+            chunk = sql[i:j + 1]
+            out.append(chunk.replace("%", "%%") if style == "format" else chunk)
+            i = j + 1
+            continue
+        if sql.startswith("--", i):
+            j = sql.find("\n", i)
+            j = n if j < 0 else j
+            chunk = sql[i:j]
+            out.append(chunk.replace("%", "%%") if style == "format" else chunk)
+            i = j
+            continue
+        if c == "?":
+            num += 1
+            out.append("%s" if style == "format" else f":{num}")
+        elif c == "%" and style == "format":
+            out.append("%%")
+        else:
+            out.append(c)
+        i += 1
+    return "".join(out)
+
+
 def prepare_sql(sql: str, drv: str, has_params: bool) -> str:
-    """In der Config steht immer «?». MySQL und PostgreSQL erwarten «%s»."""
-    if drv in ("mysql", "pg") and has_params:
-        return sql.replace("%", "%%").replace("?", "%s")
+    """In der Config steht immer «?». Je nach Treiber wird daraus «%s» (MySQL,
+    PostgreSQL, SQL Server) oder «:1» (Oracle). Oracle und Firebird vertragen kein
+    abschliessendes Semikolon, es wird entfernt."""
+    if drv in ("oracle", "firebird"):
+        sql = sql.rstrip().rstrip(";").rstrip()
+    style = PARAM_STYLE.get(drv)
+    if style and has_params:
+        return _convert_placeholders(sql, style)
     return sql
 
 
@@ -266,6 +367,8 @@ def run_query(sql: str, params=None, conn_drv=None, commit: bool = True):
             else:
                 cur.execute(final)
             cols = [d[0] for d in cur.description] if cur.description else []
+            if drv in ("oracle", "firebird"):  # liefern Namen in GROSSBUCHSTABEN
+                cols = [str(c).lower() for c in cols]
             rows = [tuple(r) for r in cur.fetchall()] if cur.description else []
         finally:
             cur.close()

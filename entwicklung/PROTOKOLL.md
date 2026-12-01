@@ -20,9 +20,12 @@ gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
 - [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
-- [ ] Weitere DBMS anbinden: Oracle direkt mit `python-oracledb` (Thin-Modus, ohne Instant Client), Firebird (`firebird-driver`), Db2 prüfen; je Treiber Platzhalter, Bind-Parameter, `limit`-Ersatz und Tests
-- [ ] MySQL 8: `cryptography` in `requirements.txt` aufnehmen (`caching_sha2_password` ohne TLS)
-- [ ] CI: echte DB-Tests mit Service-Containern (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle Free, Firebird)
+- [x] Weitere DBMS anbinden: SQL Server direkt (`pymssql`), Oracle direkt (`oracledb`), Firebird (`firebirdsql`) – Version 2.2
+- [ ] CI-Lauf «datenbanken» (echte Server in Containern) abwarten und Fehler beheben, danach Release 2.2
+- [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
+- [ ] m141-auftrag: DBMS-Katalog und Anhänge auf Durchblick 2.2 nachführen (SQL Server/Oracle ohne ODBC, Firebird «ja»)
+- [x] MySQL 8: `cryptography` in `requirements.txt` aufnehmen (`caching_sha2_password` ohne TLS)
+- [x] CI: echte DB-Tests mit Service-Containern (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle Free, Firebird)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ---
@@ -170,6 +173,23 @@ Gratis-DBMS anbinden: SQLite, SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, ev
 - Kein Code in Durchblick geändert.
 
 **Commits:** in `m141-auftrag`: `fa1ad18` Modularer M141-Auftrag mit Durchblick
+
+## 2026-12-01 21:57 · Version 2.2: SQL Server, Oracle und Firebird direkt
+
+**Anfrage:** Mit der DBMS-Erweiterung beginnen (Wunsch: alle gängigen Gratis-DBMS), Protokoll-Commits pushen.
+
+**Ergebnis**
+
+- Neue Treiber ohne Systemsoftware: `DBI:MSSQL` (pymssql), `DBI:Oracle` (oracledb Thin, service/sid/Kurzform),
+  `DBI:Firebird` (firebirdsql). `cryptography` für MySQL 8.
+- Bind-Parameter mit kleinem Tokenizer: `?` in Texten, Bezeichnern und Kommentaren bleibt; Oracle `:1, :2`.
+  Oracle/Firebird: Spaltennamen klein, abschliessendes `;` entfernt; SQL Server: `SET TEXTSIZE` (sonst 64 KB).
+- Config-Kommentare mit Dialekt-Beispielen; Hinweis: bei SQL Server `offset … fetch next ? rows only`,
+  weil Durchblick zuerst das Suchmuster und dann die Anzahl bindet.
+- Tests: 20 neue Unit-Tests; `tests/test_dbms_echt.py` prüft die ganze API gegen echte Server
+  (lokal mit SQLite grün), CI-Job «datenbanken» mit 6 Containern auf Python 3.9 und 3.13.
+- Version 2.2 (APP_VERSION, Inno Setup, CHANGELOG, README, Anleitung). `scripts/pruefen.sh` grün.
+- Gepusht: `6b06752`, `b97bb90` auf `develop` und `main` (nur Protokoll, kein Installer-Build).
 
 ---
 

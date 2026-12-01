@@ -1,5 +1,17 @@
 # Änderungen
 
+## 2.2 – Mehr Datenbanken
+
+- **SQL Server direkt** (`DBI:MSSQL:…`, Treiber `pymssql`): kein ODBC-Treiber und keine `odbc.ini` mehr nötig. Lange Texte (`varchar(max)`) werden nicht mehr gekürzt.
+- **Oracle direkt** (`DBI:Oracle:service=…;host=…` oder `sid=…`, Kurzform `DBI:Oracle://host:1521/dienst`, Treiber `oracledb` im Thin-Modus): kein Instant Client nötig. CLOB kommt direkt als Text, Spaltennamen werden kleingeschrieben, ein abschliessendes `;` wird entfernt.
+- **Firebird** (`DBI:Firebird:database=…;host=…`, Treiber `firebirdsql`, reines Python).
+- **MySQL 8:** Anmeldung mit `caching_sha2_password` ohne TLS funktioniert (Paket `cryptography`).
+- Bind-Parameter: `?` in Texten (`'…?…'`), Bezeichnern in Anführungszeichen und Kommentaren wird nicht mehr ersetzt. Oracle bekommt `:1, :2, …`.
+- `merge …` gilt als schreibende Query und wird im Query-Check nicht ausgeführt.
+- Config: Kommentare mit den Unterschieden der DBMS (Zeilen begrenzen, DB-Version, Tags ohne Duplikate, reservierte Wörter).
+- Control Panel zeigt die neuen Treiber auf der System-Seite.
+- Tests: neuer Test gegen echte Server (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle, Firebird, SQLite) in GitHub Actions mit Containern, inkl. Umlaute, 270-KB-Inhalte und Tags.
+
 ## 2.1 – Kurzclips aus Video und Audio
 
 - Werkstatt 1 nimmt aus Videos kleine Clips (3/5/10 s, skaliert, WebM mit Ton) und aus Audio Ausschnitte mit Ein-/Ausblenden (Opus) auf – direkt im Browser, bis zu drei gleichzeitig. Optional Clip + Vorschaubild, Start am Anfang oder in der Mitte. Beispiel-Rohdaten enthalten neu Tanz-Videos und Sounds. Die Galerie spielt Clips beim Darüberfahren ab, der Detaildialog hat einen Player. `/api/raw` unterstützt Range-Anfragen (Safari). Generator kennt neu `.weba`, `.m4a`, `.aac`, `.flac`, `.opus`, `.oga`, `.m4v`, `.ogv`.

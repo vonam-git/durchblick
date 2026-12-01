@@ -22,12 +22,19 @@ db:
   #   mysql    -> MariaDB / MySQL
   #   Pg       -> PostgreSQL
   #   SQLite   -> SQLite (Dateidatenbank)
+  #   MSSQL    -> Microsoft SQL Server (direkt, kein ODBC-Treiber nötig)
+  #   Oracle   -> Oracle Database (direkt, kein Instant Client nötig)
+  #   Firebird -> Firebird
   #   ODBC     -> ODBC (DSN muss in /etc/odbc.ini bzw. im ODBC-Manager definiert sein)
   #
   # Beispiele:
   #   'DBI:mysql:database=m141;host=localhost;port=3306'
   #   'DBI:Pg:dbname=m141;host=localhost;port=5432'
   #   'DBI:SQLite:dbname=/opt/durchblick/m141.db'
+  #   'DBI:MSSQL:database=m141;host=10.10.1.20;port=1433'
+  #   'DBI:Oracle:service=pdb_m141;host=10.10.1.20;port=1521'   (oder sid=FREE)
+  #   'DBI:Oracle://10.10.1.20:1521/pdb_m141'                    (Kurzform)
+  #   'DBI:Firebird:database=/var/lib/firebird/data/m141.fdb;host=10.10.1.20;port=3050'
   #   'DBI:ODBC:m141dsn'
   dsn: 'DBI:mysql:database=m141;host=localhost;port=3306'
   user: DBUSER
@@ -40,6 +47,21 @@ db:
 # Datenbanktreiber erwartete Zeichen.                      #
 # Texte in Queries immer in 'einfachen Anführungszeichen'. #
 ############################################################
+
+# Unterschiede der DBMS (Beispiele, die Queries unten sind für MariaDB / MySQL):
+#   Zeilen begrenzen   MySQL, PostgreSQL, SQLite: ... limit ?
+#                      Oracle, Firebird 3+:       ... fetch first ? rows only
+#                      SQL Server:                ... order by path offset 0 rows fetch next ? rows only
+#                      (Reihenfolge der ?: zuerst das Suchmuster, dann die Anzahl)
+#   Eine Zeile         SQL Server: select top 1 ...   Oracle, Firebird: ... fetch first 1 rows only
+#   DB-Version         PostgreSQL: select version();   SQLite: select sqlite_version();
+#                      SQL Server: select @@version;    Oracle: select banner from v$version
+#                      Firebird:   select rdb$get_context('SYSTEM', 'ENGINE_VERSION') from rdb$database
+#   Länge eines Texts  SQL Server: len(...)  Oracle: length(...) (bei CLOB: dbms_lob.getlength(...))
+#                      Firebird:   char_length(...)
+#   Reservierte Wörter wie size, type, user, group, mode, time: in Oracle und Firebird "…",
+#                      in SQL Server [...], in MySQL `...`
+#   Ein abschliessendes «;» entfernt Durchblick bei Oracle und Firebird automatisch.
 
 # Projektinformation (Startseite)
 project:
@@ -93,12 +115,24 @@ data:
   #   MySQL / MariaDB: insert ignore into Tag (name) values (?);
   #   SQLite:          insert or ignore into Tag (name) values (?);
   #   PostgreSQL:      insert into Tag (name) values (?) on conflict do nothing;
+  #   SQL Server:      merge into Tag as t using (select ? as name) as s on t.name = s.name
+  #                    when not matched then insert (name) values (s.name);
+  #   Oracle:          merge into Tag t using (select ? as name from dual) s on (t.name = s.name)
+  #                    when not matched then insert (name) values (s.name)
+  #   Firebird:        update or insert into Tag (name) values (?) matching (name)
   sql_tag_insert_unique_bind: "insert ignore into Tag (name) values (?);"
   # Verknüpfung Data-Tag einfügen, Doppelte ignorieren,
   # Bind-Parameter 1: digest, Bind-Parameter 2: Tag-Name
   #   MySQL / MariaDB: insert ignore into DataTag (data, tag) values (?, ?);
   #   SQLite:          insert or ignore into DataTag (data, tag) values (?, ?);
   #   PostgreSQL:      insert into DataTag (data, tag) values (?, ?) on conflict do nothing;
+  #   SQL Server:      merge into DataTag as t using (select ? as data, ? as tag) as s
+  #                    on t.data = s.data and t.tag = s.tag
+  #                    when not matched then insert (data, tag) values (s.data, s.tag);
+  #   Oracle:          merge into DataTag t using (select ? as data, ? as tag from dual) s
+  #                    on (t.data = s.data and t.tag = s.tag)
+  #                    when not matched then insert (data, tag) values (s.data, s.tag)
+  #   Firebird:        update or insert into DataTag (data, tag) values (?, ?) matching (data, tag)
   sql_datatag_insert_unique_bind: "insert ignore into DataTag (data, tag) values (?, ?);"
   # Tags zu einem digest anzeigen, Bind-Parameter 1: digest
   sql_tag_for_digest_bind: "select t.name from Tag t join DataTag dt on t.name = dt.tag where dt.data = ?;"

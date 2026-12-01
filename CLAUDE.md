@@ -31,13 +31,13 @@ Erledigte offene Punkte abhaken, neue ergänzen. Das Protokoll mit der Arbeit zu
 | Datei / Ordner | Inhalt |
 |---|---|
 | `durchblick_web.py` | FastAPI-Server, API, Sicherheits-Middleware, `APP_VERSION` |
-| `durchblick_db.py` | Konfiguration, DB-Treiber (MySQL/MariaDB, PostgreSQL, SQL Server, SQLite), Datenordner |
+| `durchblick_db.py` | Konfiguration, DB-Treiber (MariaDB/MySQL, PostgreSQL, SQL Server, Oracle, Firebird, SQLite, ODBC), Datenordner |
 | `durchblick_panel.py` | Control Panel (Tkinter): Start/Stopp, Konfiguration, Prüfen, Query-Tester |
 | `durchblick.conf.yml` | Standard-Konfiguration mit allen SQL-Abfragen; lokale Kopie `durchblick.conf.local.yml` |
 | `web/` | Oberfläche: `index.html`, `css/app.css`, `themes/`, `js/` (app, generator, checker, compressor, zipwriter) |
 | `theme/eigenes.css` | Vorlage für das eigene Design der Lernenden |
 | `docs/` | Doku für Lernende; wird in den Installer gepackt und in den Datenordner kopiert |
-| `tests/` | pytest, Node-ZIP-Test, E2E (Playwright); enthält **Lösung** (`fixtures/schema_sqlite.sql`) |
+| `tests/` | pytest, Node-ZIP-Test, E2E (Playwright), `test_dbms_echt.py` gegen echte DBMS (CI-Container); enthält **Lösung** (`fixtures/schema_sqlite.sql`) |
 | `installer/` | PyInstaller-Spec, Inno-Setup-Skript, Icon |
 | `.github/workflows/` | `pruefen.yml` (Tests), `installer.yml` (Windows-Installer, Release bei Push auf `main`) |
 | `entwicklung/` | Arbeitsprotokoll, nur für die Weiterentwicklung |

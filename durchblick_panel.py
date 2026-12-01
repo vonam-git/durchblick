@@ -44,7 +44,7 @@ except ModuleNotFoundError as exc:  # z. B. PyYAML fehlt
     db = None
     IMPORT_ERROR = exc
 
-APP_VERSION = "2.1"
+APP_VERSION = "2.2"
 APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 FROZEN = bool(getattr(sys, "frozen", False))   # installierte Version (PyInstaller)
 WEB_SCRIPT = APP_DIR / "durchblick_web.py"
@@ -1289,7 +1289,11 @@ class Panel:
             ("fastapi", "fastapi", "Pflicht"), ("uvicorn", "uvicorn", "Pflicht"),
             ("PyYAML", "yaml", "Pflicht"),
             ("pymysql", "pymysql", "MySQL / MariaDB"),
+            ("cryptography", "cryptography", "MySQL 8 Anmeldung"),
             ("psycopg2", "psycopg2", "PostgreSQL"),
+            ("pymssql", "pymssql", "SQL Server"),
+            ("oracledb", "oracledb", "Oracle"),
+            ("firebirdsql", "firebirdsql", "Firebird"),
             ("pyodbc", "pyodbc", "ODBC"),
             ("sqlite3", "sqlite3", "SQLite (in Python enthalten)"),
         ]
@@ -1300,7 +1304,7 @@ class Panel:
             r.pack(fill="x", pady=3)
             self.label(r, "✔" if ok else ("✖" if required else "–"), "panel",
                        "ok" if ok else ("err" if required else "muted"), self.f["bold"], width=2).pack(side="left")
-            self.label(r, name, "panel", "text", self.f["bold"], width=10, anchor="w").pack(side="left")
+            self.label(r, name, "panel", "text", self.f["bold"], width=13, anchor="w").pack(side="left")
             self.label(r, note if ok or not required else note + " · fehlt!", "panel",
                        "muted" if ok or not required else "err", self.f["base"], anchor="w").pack(side="left")
             self._sys_widgets.append(r)

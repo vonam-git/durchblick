@@ -15,7 +15,7 @@ Durchblick begleitet Lernende vom eigenen Rohdaten-Ordner bis zur fertigen, selb
 | **Design** | Fünf Vorlagen, Live-CSS-Editor und `theme/eigenes.css` für die eigene Gestaltung. |
 | **Control Panel** | Fenster mit Start/Stopp, Config-Editor mit YAML-Farben, Query-Check, Query-Tester, Protokoll und System-Infos. Hell- und Dunkelmodus. |
 
-Läuft auf Ubuntu, macOS und Windows. Datenbanken: MySQL / MariaDB, PostgreSQL, SQLite und ODBC.
+Läuft auf Ubuntu, macOS und Windows. Datenbanken: MariaDB, MySQL, PostgreSQL, SQL Server, Oracle, Firebird, SQLite und ODBC – ohne zusätzliche Treiberinstallation.
 
 > 📘 **Für Lernende:** Die Schritt-für-Schritt-Anleitung steht in [docs/ANLEITUNG.md](docs/ANLEITUNG.md).
 
@@ -25,7 +25,7 @@ Läuft auf Ubuntu, macOS und Windows. Datenbanken: MySQL / MariaDB, PostgreSQL, 
 
 ### Windows: Installer (empfohlen) 🪟
 
-1. Unter **[Releases](https://github.com/vonam-git/durchblick/releases/latest)** die Datei `Durchblick-Setup-2.1.exe` herunterladen.
+1. Unter **[Releases](https://github.com/vonam-git/durchblick/releases/latest)** die Datei `Durchblick-Setup-2.2.exe` herunterladen.
 2. Doppelklicken. Meldet Windows «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**.
 3. Installieren. **Python und alle Module sind bereits enthalten**, es braucht **keine Admin-Rechte**.
 4. **Durchblick** im Startmenü oder auf dem Desktop starten.
@@ -114,7 +114,12 @@ DSN-Beispiele:
 | MySQL / MariaDB | `DBI:mysql:database=m141;host=localhost;port=3306` |
 | PostgreSQL | `DBI:Pg:dbname=m141;host=localhost;port=5432` |
 | SQLite | `DBI:SQLite:dbname=/pfad/zur/m141.db` |
-| ODBC | `DBI:ODBC:m141dsn` |
+| SQL Server | `DBI:MSSQL:database=m141;host=localhost;port=1433` |
+| Oracle | `DBI:Oracle:service=FREEPDB1;host=localhost;port=1521` (oder `sid=FREE`, oder kurz `DBI:Oracle://localhost:1521/FREEPDB1`) |
+| Firebird | `DBI:Firebird:database=/var/lib/firebird/data/m141.fdb;host=localhost;port=3050` |
+| ODBC | `DBI:ODBC:m141dsn` (z.B. für Db2) |
+
+SQL Server, Oracle und Firebird brauchen weder ODBC-Treiber noch Oracle Instant Client. Die Queries in der Config sind für MariaDB / MySQL geschrieben; die Kommentare in `durchblick.conf.yml` zeigen, wie sie in den anderen Dialekten aussehen (`limit`, `insert ignore`, DB-Version, reservierte Wörter).
 
 Regeln für Queries: Bind-Parameter immer als `?`, Texte in einfachen Anführungszeichen, abweichende Spaltennamen mit Aliasen (`select hash as digest …`). Browser und Galerie brauchen die Spalte `digest`.
 
@@ -158,7 +163,7 @@ Installer selbst bauen (unter Windows):
 ```powershell
 python -m pip install -r requirements.txt pyinstaller
 pyinstaller installer\durchblick.spec --noconfirm
-iscc /DAppVersion=2.1 installer\durchblick.iss      # Inno Setup 6
+iscc /DAppVersion=2.2 installer\durchblick.iss      # Inno Setup 6
 ```
 
 ## Lizenz und Dank

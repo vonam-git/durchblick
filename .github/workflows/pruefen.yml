@@ -26,3 +26,73 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Tests und Sicherheits-Scans
         run: bash scripts/pruefen.sh
+
+  # Durchblick gegen echte Datenbankserver (Container). Siehe tests/test_dbms_echt.py
+  datenbanken:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    services:
+      mariadb:
+        image: mariadb:11.4
+        env:
+          MARIADB_ROOT_PASSWORD: "Test1234!"
+          MARIADB_DATABASE: m141
+          MARIADB_USER: test
+          MARIADB_PASSWORD: "Test1234!"
+        ports: ["3306:3306"]
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: "Test1234!"
+          MYSQL_DATABASE: m141
+          MYSQL_USER: test
+          MYSQL_PASSWORD: "Test1234!"
+        ports: ["3307:3306"]
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: "Test1234!"
+          POSTGRES_DB: m141
+        ports: ["5432:5432"]
+      mssql:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: "Test1234!"
+        ports: ["1433:1433"]
+      oracle:
+        image: gvenzl/oracle-free:23-slim-faststart
+        env:
+          ORACLE_PASSWORD: "Test1234!"
+          APP_USER: test
+          APP_USER_PASSWORD: "Test1234!"
+        ports: ["1521:1521"]
+      firebird:
+        image: firebirdsql/firebird:5
+        env:
+          FIREBIRD_ROOT_PASSWORD: "Test1234!"
+          FIREBIRD_DATABASE: m141.fdb
+          FIREBIRD_DATABASE_DEFAULT_CHARSET: UTF8
+        ports: ["3050:3050"]
+    env:
+      DURCHBLICK_ECHT_SQLITE: "DBI:SQLite:dbname=/tmp/echt.db||"
+      DURCHBLICK_ECHT_MARIADB: "DBI:mysql:database=m141;host=127.0.0.1;port=3306|test|Test1234!"
+      DURCHBLICK_ECHT_MYSQL: "DBI:mysql:database=m141;host=127.0.0.1;port=3307|test|Test1234!"
+      DURCHBLICK_ECHT_POSTGRES: "DBI:Pg:dbname=m141;host=127.0.0.1;port=5432|test|Test1234!"
+      DURCHBLICK_ECHT_MSSQL: "DBI:MSSQL:database=master;host=127.0.0.1;port=1433|sa|Test1234!"
+      DURCHBLICK_ECHT_ORACLE: "DBI:Oracle:service=FREEPDB1;host=127.0.0.1;port=1521|test|Test1234!"
+      DURCHBLICK_ECHT_FIREBIRD: "DBI:Firebird:database=/var/lib/firebird/data/m141.fdb;host=127.0.0.1;port=3050|SYSDBA|Test1234!"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Abhängigkeiten
+        run: python -m pip install -r requirements-dev.txt
+      - name: Tests gegen echte Datenbanken
+        run: python -m pytest -v tests/test_dbms_echt.py

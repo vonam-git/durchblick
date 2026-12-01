@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   pruefen:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest (26.04) hat kein Python 3.9 mehr
     strategy:
       matrix:
         python: ["3.9", "3.13"]
@@ -29,7 +29,7 @@ jobs:
 
   # Durchblick gegen echte Datenbankserver (Container). Siehe tests/test_dbms_echt.py
   datenbanken:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # ubuntu-latest (26.04) hat kein Python 3.9 mehr
     timeout-minutes: 30
     strategy:
       fail-fast: false

@@ -1,0 +1,123 @@
+# Arbeitsprotokoll Durchblick
+
+Hier wird jede Arbeitssitzung mit Claude (Chat oder Claude Code) festgehalten:
+wann, was angefragt wurde, was dabei herauskam und welche Commits entstanden.
+Neueste Einträge stehen **unten**. Zeiten in Schweizer Zeit (Europe/Zurich).
+
+Neuen Eintrag anhängen: in Claude Code `/protokoll` eingeben oder die Vorlage
+am Ende dieser Datei von Hand kopieren.
+
+Dieser Ordner (`entwicklung/`) ist nur für Lehrpersonen und die Weiterentwicklung
+gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN.md`).
+
+---
+
+## Offene Punkte
+
+- [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
+- [ ] Tool «gamegrab» in eigenem Repo bauen (Anweisung siehe Eintrag 2026-11-10, Teil 3), **nicht** in Durchblick
+- [ ] Prüfen, ob openfootball die Schweizer Super League enthält
+- [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
+
+---
+
+## 2026-10-26 10:59 · Erste Version
+
+- **Commit:** `b92ac2f` Erste Version
+- **Inhalt:** Grundgerüst Durchblick: Python-Server (FastAPI), Konfiguration
+  `durchblick.conf.yml`, Zugriff auf MySQL/MariaDB, PostgreSQL, SQL Server und SQLite.
+
+## 2026-11-10 08:41–14:19 · Werkstatt, Panel, Installer, Kurzclips (Claude Code)
+
+Sitzung: https://claude.ai/code/session_013S26doiEc3g64ozNS8v2bd
+
+**Anfragen**
+
+1. Funktionen aus dem «Datensatzgenerator v1.1» (HTML) als Reiter integrieren:
+   CSV generieren und prüfen. Davor Rohdaten (z.B. Fortnite-Skins, Rucksäcke, Tänze)
+   einlesen und verkleinern. Daten → CSV → DB → Anzeige im Web. Eigenes CSS für
+   Lernende, gutes Look & Feel, Datenschutz, README, Anleitung, Hilfe, Sicherheitschecks.
+   Arbeit direkt im Repo mit `develop` und `main`.
+2. Control Panel 2.0 ansprechender gestalten.
+3. Installer, damit nichts über PowerShell installiert werden muss.
+4. Videos und Audio als ca. 5-Sekunden-Clips.
+
+**Ergebnis**
+
+- **Werkstatt** (Reiter mit 3 Schritten): Rohdaten verkleinern (Bilder skaliert,
+  EXIF/GPS entfernt, Videos und Audio als 3/5/10-s-Clips, alles im Browser, nichts
+  wird hochgeladen), CSV generieren, CSV prüfen (inkl. Warnung vor CSV-Injection).
+  Test: 20 MB Rohdaten → ca. 270 KB, CSV mit 0 Fehlern.
+- **Web-Oberfläche:** Reiter Start, Übersicht, Browser, Galerie (Bilder, Clips, Audio),
+  Tags, Werkstatt, Design (5 Themes + `theme/eigenes.css` für Lernende), Hilfe.
+- **Sicherheit:** Host-Prüfung, CSRF-Schutz, strenge CSP, Sicherheits-Header,
+  Eingabelimits, Pfadschutz; Prüfskript `scripts/pruefen.sh` (pytest, Node, bandit,
+  pip-audit); 32 Tests, E2E-Browsertest.
+- **Control Panel** neu gestaltet: Seitenleiste, dunkel/hell, Query-Tester, Protokoll.
+- **Windows-Installer** (PyInstaller + Inno Setup, ohne Admin-Rechte), baut sich bei
+  jedem Push auf `main` in GitHub Actions; Releases v2.0 und v2.1
+  (`Durchblick-Setup-2.1.exe`, ca. 19 MB). Doppelklick-Starter für Windows und macOS.
+- **Doku:** README, ANLEITUNG, EIGENES-DESIGN, HILFE, DATENSCHUTZ, LEHRPERSONEN,
+  SECURITY, CHANGELOG.
+
+**Commits:** `f162a19`, `136a75e`, `c565071`, `129e692`, `bc85c82`, `a3cd5cb` (Version 2.1)
+
+## 2026-11-10 (nach 14:19) · Anweisung für den Game-Daten-Sammler «gamegrab» (Chat)
+
+Gleiche Sitzung, **ohne Commit** in Durchblick (bewusst getrennt).
+
+**Anfragen**
+
+- Anweisung für ein Tool, das aktuelle Fortnite-Daten (und Daten anderer Spiele)
+  herunterlädt und für Durchblick vorbereitet.
+- Fragen zu GTA V, Minecraft und FIFA; Minecraft und GTA V aufnehmen, Minecraft vor
+  Pokémon, League of Legends streichen; welche Spiele eignen sich für Entitäten und
+  Beziehungen? Fussball als Adapter Nr. 3 nach Fortnite und Minecraft.
+
+**Ergebnis**
+
+- Claude-Dokument «Anweisung: Game-Daten-Sammler für Durchblick»:
+  https://claude.ai/artifact/RjP3bA4Zo2tHmAnNhj44yQ
+  (Ziel, Datenquellen, Entitäten und Beziehungen, Ausgabeformat, Architektur,
+  Urheberrecht/Datenschutz, Prompt zum Kopieren, Abnahme, Quellen).
+- Reihenfolge der Adapter: 1 Fortnite (Fortnite-API.com), 2 Minecraft
+  (PrismarineJS, Texturen nur aus eigener Installation), 3 Fussball (openfootball CC0,
+  optional football-data.org und StatsBomb; keine Geburtsdaten, keine echten Logos),
+  4 Pokémon (PokéAPI inkl. Schreie), 5 GTA V (nur Fahrzeuge, PEGI 18),
+  6 Zelda (optional), 7 Valorant/Magic (Gerüst).
+- Fürs ER-Modell am besten: Fussball (alle Muster), Minecraft und Pokémon.
+  Fortnite und GTA V sind flach und brauchen eine erfundene Entität (Loadout, Garage).
+- Ausgabe in Rohform (mehrwertige Felder mit `|`), `--normalisiert` liefert eine
+  Lösung mit Beziehungstabellen und ERD.
+
+## 2026-12-01 18:39 · Protokoll und Übergabe an Claude Code
+
+**Anfrage:** Alle Arbeiten in einer eigenen Datei mit Zeitstempel protokollieren und
+das Projekt so vorbereiten, dass mit Claude Code weitergearbeitet werden kann.
+
+**Ergebnis**
+
+- `entwicklung/PROTOKOLL.md` (diese Datei) mit allen bisherigen Sitzungen und offenen Punkten.
+- `CLAUDE.md`: Projektüberblick, Befehle, Regeln und Arbeitsablauf für Claude Code.
+- Befehl `/protokoll` (`.claude/commands/protokoll.md`) hängt am Ende einer Sitzung
+  einen Eintrag an.
+- `docs/LEHRPERSONEN.md`: Archiv für Lernende lässt `entwicklung/`, `CLAUDE.md`
+  und `.claude/` weg.
+
+---
+
+<!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):
+
+## JJJJ-MM-TT HH:MM · Kurztitel
+
+Sitzung: <Link, falls vorhanden>
+
+**Anfrage:** …
+
+**Ergebnis**
+
+- …
+
+**Commits:** `abc1234` …
+
+-->

@@ -25,7 +25,7 @@ Lernende können Ihr bisheriges Rohdaten-ZIP in Werkstatt 1 unter «bestehendes 
 Der Ordner `tests/` enthält in `tests/fixtures/schema_sqlite.sql` und `tests/helpers.py` eine **mögliche Lösung** für Schema und Import (SQLite). Für die Version der Lernenden:
 
 ```bash
-git archive --format=zip -o durchblick_lernende.zip main -- . ':!tests' ':!.github' ':!scripts' ':!requirements-dev.txt'
+git archive --format=zip -o durchblick_lernende.zip main -- . ':!tests' ':!.github' ':!scripts' ':!requirements-dev.txt' ':!entwicklung' ':!CLAUDE.md' ':!.claude'
 ```
 
 ## Installation auf Schulgeräten

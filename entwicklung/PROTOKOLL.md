@@ -114,6 +114,18 @@ das Projekt so vorbereiten, dass mit Claude Code weitergearbeitet werden kann.
   Repo klonen, Python-Umgebung, Prüfskript, Startprompt für die erste Claude-Code-Sitzung.
 - Commit der vorherigen Sitzung: `9257f77` Arbeitsprotokoll und Übergabe an Claude Code.
 
+## 2026-12-01 20:40 · Übernahme auf Ubuntu
+
+**Anfrage:** Vorbereitung für einen Rechner mit Ubuntu Linux.
+
+**Ergebnis**
+
+- `entwicklung/UEBERNAHME.md`: Kurzfassung für Ubuntu 24.04 (apt-Pakete inkl. python3-tk,
+  Node.js 22 per snap, Claude Code, GitHub-Anmeldung mit `gh`, optional MariaDB).
+- Auf frischem Ubuntu 24.04 ausprobiert: Klonen, venv mit Python 3.12, `scripts/pruefen.sh`
+  grün (32 Tests), Server antwortet auf `/api/status`.
+- Commit der vorherigen Sitzung: `3ee414b` Anleitung zur Übernahme auf einem anderen Rechner.
+
 ---
 
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):

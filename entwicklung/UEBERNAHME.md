@@ -4,6 +4,46 @@ Diese Anleitung richtet einen Rechner so ein, dass du mit Claude Code an Durchbl
 weiterarbeiten kannst. Windows steht im Vordergrund, macOS ist jeweils angegeben.
 Zeitbedarf: etwa 20 Minuten.
 
+## Kurzfassung für Ubuntu 24.04
+
+Auf einem frischen Ubuntu 24.04 ausprobiert (Python 3.12, Node.js 22): Prüfskript grün,
+Server antwortet auf `/api/status`.
+
+```bash
+# 1. Programme (python3-tk für das Control Panel)
+sudo apt update
+sudo apt install -y git curl python3 python3-venv python3-pip python3-tk
+sudo snap install node --classic --channel=22   # das Node.js aus apt (18) ist für den ZIP-Test zu alt
+
+# 2. Claude Code (danach Terminal neu öffnen)
+curl -fsSL https://claude.ai/install.sh | bash
+claude --version
+
+# 3. Repository
+git config --global user.name  "Dein Name"
+git config --global user.email "deine@adresse.ch"
+git clone https://github.com/vonam-git/durchblick.git
+cd durchblick
+git checkout develop
+
+# 4. Python-Umgebung und Prüfung
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+PYTHON=.venv/bin/python bash scripts/pruefen.sh   # endet mit «Alles geprüft.»
+
+# 5. Claude Code starten und den Startprompt aus Abschnitt 5 einfügen
+claude
+```
+
+Für `git push` verlangt GitHub einen Token statt des Passworts. Am einfachsten mit
+der GitHub-CLI: `sudo apt install -y gh`, dann `gh auth login` (GitHub.com, HTTPS,
+im Browser anmelden) und `gh auth setup-git`.
+
+Optional, um mit einer echten Datenbank zu testen: `sudo apt install -y mariadb-server`.
+Die automatischen Tests brauchen keine, sie arbeiten mit SQLite.
+
+Die folgenden Abschnitte beschreiben dasselbe ausführlich, auch für Windows und macOS.
+
 ## 1. Programme installieren
 
 **Windows** (PowerShell, kein Admin nötig):
@@ -83,8 +123,8 @@ Ich übernehme das Projekt Durchblick auf diesem Rechner.
 1. Lies CLAUDE.md, entwicklung/PROTOKOLL.md und docs/LEHRPERSONEN.md.
 2. Prüfe die Umgebung: Branch develop aktuell mit origin? Python-Version,
    .venv vorhanden, Abhängigkeiten aus requirements-dev.txt installiert,
-   Node.js vorhanden? Dann scripts/pruefen.sh ausführen (unter Windows mit
-   PYTHON=.venv/Scripts/python in Git Bash).
+   Node.js vorhanden? Dann scripts/pruefen.sh ausführen (Linux/macOS mit
+   PYTHON=.venv/bin/python, Windows mit PYTHON=.venv/Scripts/python in Git Bash).
 3. Behebe nur Probleme der Umgebung. Ändere keinen Code und pushe nichts,
    ohne mich zu fragen. Falls das Projekt selbst auf diesem Rechner nicht
    läuft (z.B. Pfade unter Windows), beschreibe das Problem und schlage

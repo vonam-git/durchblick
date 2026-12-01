@@ -20,6 +20,10 @@ gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
 - [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
+- [ ] Weitere DBMS anbinden: Oracle direkt mit `python-oracledb` (Thin-Modus, ohne Instant Client), Firebird (`firebird-driver`), Db2 prüfen; je Treiber Platzhalter, Bind-Parameter, `limit`-Ersatz und Tests
+- [ ] MySQL 8: `cryptography` in `requirements.txt` aufnehmen (`caching_sha2_password` ohne TLS)
+- [ ] CI: echte DB-Tests mit Service-Containern (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle Free, Firebird)
+- [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ---
 
@@ -146,6 +150,26 @@ Server kurz starten und `/api/status` abfragen, Stand und nächsten Schritt zusa
 - Hinweis: Python 3.14 liegt ausserhalb des offiziell unterstützten Bereichs 3.9–3.13
   (CI prüft nur 3.9 und 3.13), läuft aber.
 - Commit der vorherigen Sitzung: `644ea35` Übernahme auf Ubuntu 24.04.
+
+## 2026-12-01 21:38 · Modularer M141-Auftrag (eigenes, privates Repo)
+
+**Anfrage:** Den bisherigen, unübersichtlichen M141-Auftrag (Moodle-Text mit `gna` und `Datensatzgenerator.py`)
+neu und modular aufbauen, mit Durchblick als Werkzeug. Kundenauftrag austauschbar, pro Klasse andere Datensätze,
+Varianten SurseeData (bisher) und Fortnite (DataGrappler), später weitere. Durchblick soll an alle gängigen
+Gratis-DBMS anbinden: SQLite, SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, evtl. Firebird und weitere.
+
+**Ergebnis**
+
+- Auftrag bewusst **nicht** in Durchblick (öffentliches Repo; Auftrag enthält Raster, Laborpasswörter,
+  Lehrpersonen-Hinweise). Neues privates Repo `vonam-git/m141-auftrag`: Bausteine, Varianten, DBMS-Katalog,
+  `bauen.py` erzeugt pro Klasse Auftrag (MD/HTML/PDF) und Lehrpersonen-Dokument, 11 Tests.
+- Beide Varianten nutzen das bisherige Kundenmodell (Dateiarchiv), Raster und View `a_check` bleiben gültig.
+- DataGrappler bleibt getrennt (Regel «Spieldaten»), Verbindung nur über das Rohdaten-ZIP.
+- Gefunden: Durchblick kennt Oracle nur über allgemeines ODBC (ungetestet), Firebird und Db2 gar nicht;
+  für MySQL 8 (`caching_sha2_password` ohne TLS) fehlt das Paket `cryptography`.
+- Kein Code in Durchblick geändert.
+
+**Commits:** in `m141-auftrag`: `fa1ad18` Modularer M141-Auftrag mit Durchblick
 
 ---
 

@@ -16,8 +16,6 @@ const EXPECTED_COLUMNS = ['count', 'hash', 'path', 'size', 'type', 'mode',
 const SEV_LABEL = { error: 'Fehler', warn: 'Warnung', info: 'Hinweis' };
 const SEV_ORDER = { error: 0, warn: 1, info: 2 };
 
-const HIDDEN_TXT_RE = /\/Files\/gamer\/wesnoth-1\.14\.7\/data\/(\d{8})\.txt$/;
-const HIDDEN_HTML_RE = /\/Files\/admin\/licenses\/hidden\/(\d{8})\.html$/;
 const RE_INT = /^\d+$/;
 const RE_MD5 = /^[0-9a-f]{32}$/;
 const RE_B64URL = /^[A-Za-z0-9_-]*={0,2}$/;
@@ -205,6 +203,11 @@ class CsvChecker {
     this.gidGroups = new Map();   // gid -> Set(group)
     this.hiddenTxt = null;
     this.hiddenHtml = null;
+    this.auftrag = auftragAktiv;            // Kundenauftrag (auftraege.js)
+    this.versteckt = verstecktRegex(this.auftrag);
+    this.andere = Object.keys(AUFTRAEGE).filter(k => k !== this.auftrag)
+      .map(k => [k, verstecktRegex(k).txt]);
+    this.anderer = null;
     this.eol = null;
     this.nowSec = Math.floor(Date.now() / 1000);
   }
@@ -390,10 +393,15 @@ class CsvChecker {
         this.add('warn', 'path_formula', 'Pfad beginnt mit =, +, - oder @ (CSV-Injection)', line, 'path',
           'Tabellenprogramme wie Excel könnten den Wert als Formel ausführen. ' + shortVal(path));
       }
-      let m = path.match(HIDDEN_TXT_RE);
+      let m = path.match(this.versteckt.txt);
       if (m && !this.hiddenTxt) this.hiddenTxt = { date: m[1], line };
-      m = path.match(HIDDEN_HTML_RE);
+      m = path.match(this.versteckt.html);
       if (m && !this.hiddenHtml) this.hiddenHtml = { date: m[1], line };
+      if (!this.hiddenTxt && !this.anderer) {   // Geburtstagsdatei eines anderen Kundenauftrags?
+        for (const [k, re] of this.andere) {
+          if (re.test(path)) { this.anderer = k; break; }
+        }
+      }
     }
 
     // size
@@ -539,7 +547,7 @@ class CsvChecker {
           'Berechnet ' + h + ', in der CSV steht ' + hash + '.');
       }
     }
-    const m = path ? path.match(HIDDEN_TXT_RE) : null;
+    const m = path ? path.match(this.versteckt.txt) : null;
     if (m) {
       const d = m[1];
       const expected = 'Geburtsdatum: ' + d.slice(0, 2) + '.' + d.slice(2, 4) + '.' + d.slice(4);
@@ -614,8 +622,12 @@ class CsvChecker {
     if (this.headerUsable && this.rows > 0) {
       const t = this.hiddenTxt, h = this.hiddenHtml;
       if (!t && !h) {
+        const v = auftrag(this.auftrag).versteckt;
         this.add('warn', 'hidden_missing', 'Versteckte Geburtstagsdateien nicht gefunden', '', 'path',
-          'Erwartet unter …/Files/gamer/wesnoth-1.14.7/data/TTMMJJJJ.txt und …/Files/admin/licenses/hidden/TTMMJJJJ.html.');
+          'Erwartet für den Auftrag «' + auftrag(this.auftrag).titel + '» unter …/Files/' + v.txt +
+          '/TTMMJJJJ.txt und …/Files/' + v.html + '/TTMMJJJJ.html.' +
+          (this.anderer ? ' Die CSV passt zum Auftrag «' + AUFTRAEGE[this.anderer].titel +
+            '». Wähle oben diesen Kundenauftrag und prüfe nochmals.' : ''));
       } else {
         if (!t) this.add('warn', 'hidden_txt', 'Geburtstagsdatei (.txt) fehlt', '', 'path', 'Nur die HTML-Datei wurde gefunden.');
         if (!h) this.add('warn', 'hidden_html', 'Geburtstagsdatei (.html) fehlt', '', 'path', 'Nur die Textdatei wurde gefunden.');
@@ -841,6 +853,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const ok = '✅', warn = '⚠️', bad = '❌', neutral = '•';
 
     facts.push([neutral, 'Datei', r.file.name + ' (' + formatFileSize(r.file.size) + ')']);
+    facts.push([ck.anderer && !ck.hiddenTxt ? warn : neutral, 'Kundenauftrag', auftrag(ck.auftrag).titel +
+      (ck.anderer && !ck.hiddenTxt ? ' (die CSV passt zu «' + AUFTRAEGE[ck.anderer].titel + '»)' : '')]);
     facts.push([ck.badUtf8Rows ? bad : ok, 'Kodierung',
       (ck.badUtf8Rows ? 'fehlerhaft, ' + num(ck.badUtf8Rows) + ' Zeile(n) kein gültiges UTF-8' : 'UTF-8') +
       (ck.bom ? ' mit BOM' : ' ohne BOM')]);

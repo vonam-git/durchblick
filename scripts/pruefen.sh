@@ -15,6 +15,7 @@ echo "== 3/5 JavaScript (Syntax + ZIP-Rundlauf)"
 if command -v node >/dev/null; then
   for f in web/js/*.js; do node --check "$f"; done
   node tests/js/zip_roundtrip.test.mjs
+  node tests/js/auftraege.test.mjs
 else
   echo "   Node.js nicht gefunden, übersprungen"
 fi

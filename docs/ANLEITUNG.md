@@ -22,7 +22,7 @@ Diese Anleitung führt dich Schritt für Schritt von deinen eigenen Rohdaten bis
 
 ## 0. Installieren und starten
 
-**Windows:** `Durchblick-Setup-2.2.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
+**Windows:** `Durchblick-Setup-2.3.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
 
 **macOS / Linux:** Repository herunterladen und `Durchblick-starten.command` doppelklicken (siehe [README](../README.md#installation)).
 
@@ -66,8 +66,9 @@ Tipps:
 
 | Einstellung | Empfehlung | Warum |
 |---|---|---|
+| Kundenauftrag (oben) | den Auftrag aus deiner Aufgabe, z.B. «Fussballverein – Saisonarchiv» | legt Benutzer, Gruppen und Rechte im Archiv fest; gilt für alle drei Schritte und wird gemerkt |
 | Ablage im ZIP | «In Benutzerordner einsortieren» | Deine Dateien landen unter `Files/<benutzer>/<projekt>/…`. Daraus werden Besitzer und Rechte abgeleitet. |
-| Benutzer | `gamer` (für ein Game-Projekt) | uid, Gruppe und Rechte kommen aus dem Benutzerordner |
+| Benutzer | wie in deiner Aufgabe, z.B. `gamer` oder `mitglied` | uid, Gruppe und Rechte kommen aus dem Benutzerordner; die Tabelle unter «Kundenauftrag» zeigt, wer welche Rolle hat |
 | Projektname | z.B. `game_shop` | wird zum Ordnernamen |
 | Bilder: längste Seite | 256 px | reicht für die Galerie, spart enorm Platz |
 | Bildformat | WebP | klein und mit Transparenz |

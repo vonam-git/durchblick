@@ -1,5 +1,16 @@
 # Änderungen
 
+## 2.3 – Kundenaufträge in der Werkstatt
+
+- **Kundenauftrag wählen** (oben in der Werkstatt): Er legt Benutzer, Gruppen, uid/gid und Rechte im Archiv fest
+  und wo die versteckten Geburtstagsdateien liegen. Neu neben «SurseeData AG» (Standard, unverändert):
+  «eSport-Verein – Medienarchiv» (vorstand, coach, gamer, media) und «Fussballverein – Saisonarchiv»
+  (praesident, kassier, mitglied, gast). Eine Tabelle zeigt pro Benutzer uid, Gruppe, Rechte und Rolle.
+- Schritt 1 bietet die Benutzer des Auftrags an, Schritt 2 vergibt Besitzer und Rechte danach, Schritt 3 prüft
+  mit denselben Regeln und meldet, wenn die CSV zu einem anderen Auftrag gehört. Die Wahl wird gemerkt.
+- Tests: `tests/js/auftraege.test.mjs` (eindeutige uid/gid, Pfade, Standard unverändert), Browsertest mit dem
+  Auftrag «Fussballverein».
+
 ## 2.2 – Mehr Datenbanken
 
 - **SQL Server direkt** (`DBI:MSSQL:…`, Treiber `pymssql`): kein ODBC-Treiber und keine `odbc.ini` mehr nötig. Lange Texte (`varchar(max)`) werden nicht mehr gekürzt.

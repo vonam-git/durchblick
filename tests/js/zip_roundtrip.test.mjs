@@ -10,7 +10,7 @@ const ctx = vm.createContext({
   TextEncoder, TextDecoder, Blob, File, Response, CompressionStream, DecompressionStream,
   btoa, atob, BigInt, setTimeout
 });
-for (const f of ['generator.js', 'zipwriter.js']) {
+for (const f of ['auftraege.js', 'generator.js', 'zipwriter.js']) {
   vm.runInContext(readFileSync(new URL(f, root), 'utf8'), ctx, { filename: f });
 }
 const run = code => vm.runInContext(code, ctx);

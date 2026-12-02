@@ -6,6 +6,18 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 13:39 CET
+
+**Prompt:** «du kannst gerne die bentuzer ung benutzergruppen pro auftrag und so passend irgendwie anpassen und dann auch die daten beim genreriene so beschreiben, entsprechend den kundenaufträgen, damit dass irgendwie sinn macht, data grappler kaönntest du versionen auf aktuelle versionen setzen ubuntu und python das aktuelle enhemen und prüfen dassa es immer aktueles nimmt»
+
+**Zusammenfassung:** Version 2.3 «Kundenaufträge in der Werkstatt»: neue Datei `web/js/auftraege.js` mit drei
+Aufträgen (SurseeData unverändert, eSport-Verein, Fussballverein) – Benutzer, uid, Gruppen, gid, Rechte, Rollen und
+Ablage der versteckten Geburtstagsdateien. Auswahl oben in der Werkstatt mit Tabelle (Benutzer/Rolle), gilt für
+Schritt 1–3 und wird gemerkt; Prüfung meldet CSV eines anderen Auftrags. Tests: Node-Test `auftraege.test.mjs`,
+`test_web.py`, Browsertest (Playwright) mit Auftrag Fussball und falschem Auftrag – alles grün. Doku (Anleitung,
+Lehrpersonen ohne versteckte Pfade), CHANGELOG, Version 2.3. DataGrappler 1.2.0 (neuestes Ubuntu/Python) und
+m141-auftrag (Auftrag pro Variante) nachgeführt. Gepusht inkl. `main` (Release 2.3).
+
 ## 2026-12-02 13:18 CET
 
 **Prompt:** «1 und dann 2 und bitte deutschen fussball, spanischen fussball und englischen fussball und schweizer fussball

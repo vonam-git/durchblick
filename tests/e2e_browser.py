@@ -161,6 +161,60 @@ def main():
         page.goto(url + "#hilfe")
         page.screenshot(path=str(shots / "11_hilfe.png"), full_page=True)
 
+        # Kundenauftrag «Fussball»: andere Benutzer, Gruppen und versteckte Pfade
+        import csv
+        import io
+        std = list(csv.DictReader(io.StringIO(csv_path.read_text(encoding="utf-8-sig"))))
+        assert any(r["path"].endswith("/Files/gamer/wesnoth-1.14.7/data/14032008.txt") for r in std)
+        assert all(r["uid"] == "999" for r in std if "/Files/gamer/" in r["path"])
+        page.goto(url + "#werkstatt:compress")
+        page.select_option("#werkstattAuftrag", "fussball")
+        page.reload()
+        page.goto(url + "#werkstatt:compress")
+        assert page.input_value("#werkstattAuftrag") == "fussball", "Auftrag nicht gespeichert"
+        assert page.input_value("#cmpUser") == "mitglied"
+        page.click("#cmpDemo")
+        page.wait_for_selector("#cmpPreview:not([hidden])", timeout=60000)
+        page.click("#cmpRun")
+        page.wait_for_selector("#cmpResultCard:not([hidden])", timeout=120000)
+        page.click("#cmpToGenerator")
+        page.wait_for_selector("#filePreview:not([hidden])")
+        page.fill("#userName", "Anna Beispiel")
+        page.select_option("#birthYear", "2008")
+        page.select_option("#birthMonth", "3")
+        page.select_option("#birthDay", "14")
+        page.click("#generateBtn")
+        page.wait_for_selector("#resultCard:not([hidden])", timeout=120000)
+        with page.expect_download() as dl:
+            page.click("#downloadBtn")
+        fb_path = work / ("fussball_" + dl.value.suggested_filename)
+        dl.value.save_as(fb_path)
+        fb = list(csv.DictReader(io.StringIO(fb_path.read_text(encoding="utf-8-sig"))))
+        mitglied = [r for r in fb if "/Files/mitglied/" in r["path"]]
+        assert mitglied and all((r["user"], r["uid"], r["group"], r["gid"], r["mode"]) ==
+                                ("mitglied", "3003", "mitglieder_L", "302", "0o100770") for r in mitglied)
+        assert any(r["path"].endswith("/Files/mitglied/saisonarchiv/statistik/14032008.txt") for r in fb)
+        assert any(r["path"].endswith("/Files/praesident/protokolle/hidden/14032008.html") and r["uid"] == "3001"
+                   for r in fb)
+        assert not any("wesnoth" in r["path"] or r["user"] == "gamer" for r in fb)
+        page.click("#checkGeneratedBtn")
+        page.wait_for_selector("#checkResultCard:not([hidden])", timeout=120000)
+        print("Fussball-CSV:", page.text_content("#bannerTitle"), "| Fehler:", page.text_content("#crErrors"),
+              "| Warnungen:", page.text_content("#crWarns"))
+        page.screenshot(path=str(shots / "12_auftrag_fussball.png"), full_page=True)
+        assert page.text_content("#crErrors") == "0" and page.text_content("#crWarns") == "0"
+        # dieselbe CSV mit dem Standardauftrag prüfen -> Hinweis auf den passenden Auftrag
+        page.select_option("#werkstattAuftrag", "surseedata")
+        page.reload()
+        page.goto(url + "#werkstatt:check")
+        page.set_input_files("#csvInput", str(fb_path))
+        page.click("#checkBtn")
+        page.wait_for_selector("#checkResultCard:not([hidden])", timeout=120000)
+        text = page.text_content("#viewCheck")
+        assert "passt zum Auftrag «Fussballverein" in text or "passt zu «Fussballverein" in text, "kein Hinweis"
+        print("Falscher Auftrag erkannt: ok")
+        page.select_option("#werkstattAuftrag", "surseedata")
+
         browser.close()
     server.should_exit = True
     bad = [e for e in errors if "favicon" not in e]

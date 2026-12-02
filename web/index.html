@@ -119,6 +119,25 @@
     <button id="tabCheck" role="tab" aria-selected="false">🔍 3 · CSV prüfen<small>vor dem Import</small></button>
   </nav>
 
+  <!-- ---------- Kundenauftrag: gilt für alle drei Schritte ---------- -->
+  <div class="card auftrag-card">
+    <div class="field">
+      <label for="werkstattAuftrag">📁 Kundenauftrag</label>
+      <select id="werkstattAuftrag"></select>
+      <small id="auftragBeschreibung"></small>
+    </div>
+    <details>
+      <summary>👥 Benutzer, Gruppen und Rechte in diesem Archiv</summary>
+      <table class="data auftrag-tabelle">
+        <thead><tr><th>Benutzer</th><th>uid</th><th>Gruppe (gid)</th><th>Rechte</th><th>Rolle</th></tr></thead>
+        <tbody id="auftragBenutzer"></tbody>
+      </table>
+      <small>Eine Datei gehört dem Benutzer, in dessen Ordner sie liegt (<code>…/Files/&lt;benutzer&gt;/…</code>).
+        Dateien ausserhalb der Benutzerordner gehören <b id="auftragStandard"></b> (★).
+        Wähle den Auftrag aus deiner Aufgabe und behalte ihn in allen drei Schritten.</small>
+    </details>
+  </div>
+
   <!-- ---------- Schritt 1: Rohdaten vorbereiten ---------- -->
   <div id="viewCompress">
     <div class="card" id="cmpInputCard">
@@ -155,10 +174,8 @@
           <label for="cmpUser">👤 Benutzer (Besitzer der Dateien)</label>
           <select id="cmpUser">
             <option value="gamer">gamer (uid 999)</option>
-            <option value="coder">coder (uid 998)</option>
-            <option value="traeumer">traeumer (uid 1000)</option>
-            <option value="admin">admin (uid 1001)</option>
           </select>
+          <small>Die Benutzer kommen aus dem Kundenauftrag oben.</small>
         </div>
         <div>
           <label for="cmpProject">🏷️ Projektname</label>
@@ -548,6 +565,7 @@
   🔒 Werkstatt-Dateien bleiben auf diesem Computer – es wird nichts hochgeladen.
 </footer>
 
+<script src="/static/js/auftraege.js"></script>
 <script src="/static/js/generator.js"></script>
 <script src="/static/js/zipwriter.js"></script>
 <script src="/static/js/compressor.js"></script>

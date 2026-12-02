@@ -375,3 +375,10 @@ textarea.css-editor {
   .site-header, .site-nav, main { padding-left: 14px; padding-right: 14px; }
   .appver { display: none; }
 }
+
+/* Kundenauftrag in der Werkstatt */
+.auftrag-card details { margin-top: 10px; }
+.auftrag-card summary { cursor: pointer; font-weight: 600; }
+.auftrag-card .auftrag-tabelle { margin: 10px 0 8px; font-size: 13px; }
+.auftrag-card .auftrag-tabelle td, .auftrag-card .auftrag-tabelle th { padding: 6px 10px; }
+.auftrag-card .field { margin-top: 0; }

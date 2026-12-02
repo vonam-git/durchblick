@@ -4,6 +4,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Offen
 
+- [ ] Dependabot-PRs #2–#8 prüfen und mergen (Mindestversionen der Pakete, upload-artifact v7)
 - [ ] Kundenaufträge: weitere Aufträge (z.B. Minecraft, Pokémon) bei Bedarf in `web/js/auftraege.js`
 - [ ] Playwright im CI (`e2e_browser.py`) laufen lassen, bisher nur lokal
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)

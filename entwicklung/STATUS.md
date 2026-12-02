@@ -6,6 +6,13 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 20:57 CET
+
+**Prompt:** «für heute reich ende»
+
+**Zusammenfassung:** Sitzung beendet. Stand: `develop` und `main` auf 2.4.4, Release `v2.4.4` veröffentlicht,
+keine offenen PRs. Offene Punkte unverändert in `CHECKLISTE.md`.
+
 ## 2026-12-02 17:21 CET
 
 **Prompt:** «weitermachen»

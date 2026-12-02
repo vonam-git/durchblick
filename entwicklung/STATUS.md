@@ -12,6 +12,7 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 **Zusammenfassung:** `develop` gepusht, `main` per Fast-Forward nachgezogen (nur Markdown, kein Installer-Build).
 DataGrappler geprüft: Das Repo enthält «gamegrab» bereits; ein separates Tool braucht es nicht.
+Tests dort 61/61 grün. Super League gibt es bei openfootball nur als TXT; Checkliste nachgeführt.
 
 ## 2026-12-02 13:00 CET
 

@@ -9,5 +9,6 @@ cryptography>=42      # MySQL 8: Anmeldung mit caching_sha2_password ohne TLS
 psycopg2-binary>=2.9
 pymssql>=2.3          # SQL Server direkt, ohne ODBC-Treiber
 oracledb>=2.0         # Oracle im Thin-Modus, ohne Instant Client
-firebirdsql>=1.2      # Firebird, reines Python
+firebirdsql>=1.2; python_version >= "3.10"           # Firebird, reines Python
+firebirdsql>=1.2,<1.4.7; python_version < "3.10"     # ab 1.4.7 nur noch Python 3.10+
 pyodbc>=5.0           # ODBC (z.B. Db2 oder ältere Setups)

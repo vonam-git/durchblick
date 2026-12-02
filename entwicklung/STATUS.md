@@ -6,6 +6,16 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 14:58 CET
+
+**Prompt:** «fortnite-variante auch ganz durchspielen»
+
+**Zusammenfassung:** Fortnite-Variante wie Lernende durchgespielt (ZIP aus gamegrab, `projekt.txt`, eigener Clip in
+`taenze/`, Werkstatt 1–3 mit Auftrag «eSport-Verein», Import, Kontrolle): 0 Fehler, 0 Warnungen, Besitzer
+gamer/coach/vorstand, versteckte Dateien gefunden, Clip als `video/webm` in der Galerie (81 Medien), Autor mit
+angepasster Abfrage. Gefunden: `cleanSegment` liess «_» vor der Endung stehen (`turnier_.clip.webm`), entgegen dem
+eigenen Kommentar → 2.4.3 mit Node-Test. In DataGrappler 1.3.2: Tänze «null» (API-Platzhalter) übersprungen.
+
 ## 2026-12-02 14:46 CET
 
 **Prompt:** «fussball-varianten einmal ganz durchspielen»

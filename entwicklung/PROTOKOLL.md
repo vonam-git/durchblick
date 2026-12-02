@@ -247,7 +247,7 @@ beschreiben; DataGrappler auf aktuelle Ubuntu- und Python-Versionen setzen und p
 ## 2026-12-02 14:46 · Python nur noch aktuell, Dependabot, Fussball durchgespielt (2.4 – 2.4.2)
 
 **Anfragen:** Keine alten Python-Versionen mehr in keinem Projekt; Dependabot-PRs mergen; Hinweis zu Actions in
-DataGrappler; Fussball-Varianten einmal ganz durchspielen.
+DataGrappler; Fussball-Varianten und Fortnite-Variante einmal ganz durchspielen.
 
 **Ergebnis**
 
@@ -255,8 +255,9 @@ DataGrappler; Fussball-Varianten einmal ganz durchspielen.
 - 2.4.1: Dependabot-PRs #2–#8 über `develop` übernommen (Release v2.4 bleibt unverändert), künftig `target-branch: develop`.
 - DataGrappler: Push-Läufe fehlten, weil Workflows im Actions-Tab freigegeben werden mussten (Nutzer hat bestätigt).
 - 2.4.2: Durchspielen aller vier Ligen fand drei Lücken (Autor-Abfrage, `.gitignore` im Archiv, leere CSV), alle behoben.
+- 2.4.3: Fortnite-Variante durchgespielt; Dateinamen ohne «_» vor der Endung, DataGrappler überspringt «null»-Einträge.
 
-**Commits:** `802e6ec` Version 2.4 · `9fbc06d` Version 2.4.1 · Version 2.4.2 (dieser Stand)
+**Commits:** `802e6ec` Version 2.4 · `9fbc06d` Version 2.4.1 · `db62765` Version 2.4.2 · Version 2.4.3 (dieser Stand)
 
 ---
 

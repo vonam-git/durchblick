@@ -1,5 +1,14 @@
 # Änderungen
 
+## 2.4 – Nur noch aktuelle Python-Versionen
+
+- Der Windows-Installer enthält immer das **neueste Python** (zurzeit 3.15). Der Build bricht ab, wenn nicht das
+  neueste stabile Python verwendet wird.
+- Ohne Installer braucht Durchblick **Python 3.11 oder neuer** (3.9 und 3.10 werden nicht mehr gepflegt). Die
+  Startskripte melden ein zu altes Python. Unterstützt: 3.11 bis 3.15.
+- CI auf dem neuesten Ubuntu mit dem neuesten Python und mit 3.11, auch gegen die echten Datenbanken; wöchentlicher
+  Lauf und Dependabot halten Actions und Pakete aktuell. `firebirdsql` ohne Sonderfall für Python 3.9.
+
 ## 2.3 – Kundenaufträge in der Werkstatt
 
 - **Kundenauftrag wählen** (oben in der Werkstatt): Er legt Benutzer, Gruppen, uid/gid und Rechte im Archiv fest

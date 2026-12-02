@@ -84,4 +84,4 @@ Vor jedem Commit muss `bash scripts/pruefen.sh` grün sein.
   In Durchblick kommt weder Code, der fremde Spieleinhalte herunterlädt, noch Material
   von Spielefirmen. Die Anweisung dazu ist im Claude-Dokument
   https://claude.ai/artifact/RjP3bA4Zo2tHmAnNhj44yQ, die Zusammenfassung im Protokoll.
-- **Kompatibilität:** Python 3.9 bis 3.13, Windows, macOS und Linux. Pfade mit `pathlib`, Dateien als UTF-8.
+- **Kompatibilität:** nur gepflegte Python-Versionen: ab 3.11 bis zur neuesten (CI prüft 3.11 und immer das neueste Python, der Installer enthält das neueste). Keine alten Python-Versionen mehr verwenden. Windows, macOS und Linux. Pfade mit `pathlib`, Dateien als UTF-8.

@@ -8,12 +8,12 @@ cd "$(dirname "$0")" || exit 1
 
 PY=""
 for c in python3 python; do
-  if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys; sys.exit(sys.version_info < (3, 9))"; then
+  if command -v "$c" >/dev/null 2>&1 && "$c" -c "import sys; sys.exit(sys.version_info < (3, 11))"; then
     PY="$c"; break
   fi
 done
 if [ -z "$PY" ]; then
-  echo "Python 3.9 oder neuer wurde nicht gefunden."
+  echo "Python 3.11 oder neuer wurde nicht gefunden (am besten die neueste Version)."
   echo "macOS: Python von https://www.python.org/downloads/ installieren."
   echo "Ubuntu: sudo apt install python3 python3-venv python3-tk"
   read -r -p "Enter zum Schliessen …" _; exit 1

@@ -2,7 +2,7 @@
 """
 Durchblick - Datenbank-Weboberfläche mit Werkstatt
 Version: 2.0
-Laufzeit: Python 3.9+
+Laufzeit: Python 3.11+ (geprüft wird immer auch mit der neuesten Version)
 
 Installation:   python -m pip install -r requirements.txt
 Start:          python durchblick_web.py      (oder über durchblick_panel.py)
@@ -29,7 +29,7 @@ from fastapi.staticfiles import StaticFiles
 import durchblick_db as db
 
 APP_NAME = "Durchblick"
-APP_VERSION = "2.3"
+APP_VERSION = "2.4"
 WEB_DIR = db.APP_DIR / "web"
 THEME_DIR = db.DATA_DIR / "theme"  # eigene Gestaltung (schreibbar)
 

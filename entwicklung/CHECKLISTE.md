@@ -9,13 +9,13 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
-- [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Version 2.4: nur gepflegte Python-Versionen (3.11 bis neueste), CI und Installer mit neuestem Python
 - [x] Version 2.3: Kundenaufträge in der Werkstatt (Benutzer, Gruppen, Rechte, versteckte Pfade pro Auftrag)
 - [x] DataGrappler 1.1: Super League (`ch.1`, `ch.2`) über Football.TXT; m141-auftrag: vier Fussball-Varianten
 - [x] «gamegrab» im eigenen Repo `vonam-git/DataGrappler` (6 Adapter, 61 Tests grün, Stand 2026-11-10)

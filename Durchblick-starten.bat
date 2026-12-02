@@ -13,6 +13,7 @@ set "PY="
 where py >nul 2>nul && set "PY=py -3"
 if not defined PY (where python >nul 2>nul && python -c "import sys" >nul 2>nul && set "PY=python")
 if not defined PY goto nopython
+%PY% -c "import sys; sys.exit(sys.version_info < (3, 11))" >nul 2>nul || goto altpython
 
 if not exist ".venv\Scripts\pythonw.exe" (
   echo Erster Start: Durchblick wird eingerichtet ^(1-2 Minuten^) ...
@@ -37,6 +38,19 @@ echo  https://github.com/vonam-git/durchblick/releases
 echo.
 echo  Oder Python von https://www.python.org/downloads/ installieren
 echo  und dabei "Add python.exe to PATH" anhaken. Danach nochmals doppelklicken.
+echo.
+pause
+exit /b 1
+
+:altpython
+echo.
+echo  Dein Python ist zu alt. Durchblick braucht Python 3.11 oder neuer.
+echo.
+echo  Am einfachsten: Durchblick-Setup.exe installieren (Python ist enthalten):
+echo  https://github.com/vonam-git/durchblick/releases
+echo.
+echo  Oder die neueste Version von https://www.python.org/downloads/ installieren.
+echo  Danach den Ordner .venv loeschen und nochmals doppelklicken.
 echo.
 pause
 exit /b 1

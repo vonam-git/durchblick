@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Durchblick Control Panel - Verwaltungsoberfläche für die Durchblick-Weboberfläche
-Plattformen: Windows, Ubuntu/Linux, macOS     Python: 3.9+
+Plattformen: Windows, Ubuntu/Linux, macOS     Python: 3.11+
 
 Der Webserver läuft als eigener Prozess (durchblick_web.py). Dadurch gilt:
 - Config-Änderungen werden ohne Neustart übernommen

@@ -10,4 +10,4 @@ psycopg2-binary>=2.9.13
 pymssql>=2.4.6        # SQL Server direkt, ohne ODBC-Treiber
 oracledb>=2.0         # Oracle im Thin-Modus, ohne Instant Client
 firebirdsql>=1.4.7     # Firebird, reines Python
-pyodbc>=5.0           # ODBC (z.B. Db2 oder ältere Setups)
+pyodbc>=5.5.0           # ODBC (z.B. Db2 oder ältere Setups)

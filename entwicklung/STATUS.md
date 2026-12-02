@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 13:07 CET
+
+**Prompt:** «braucht es für durchblick noch neue kundendaten?»
+
+**Zusammenfassung:** Nein, Durchblick ist datenunabhängig (Kundenmodell «dateiarchiv», beliebige Dateien).
+Kundenvarianten leben in `m141-auftrag` (SurseeData, Fortnite); dort sind zwei weitere Varianten offen
+(Minecraft, Fussball, Pokémon), Daten via DataGrappler. Veraltete Punkte in `m141-auftrag` gefunden (Oracle/Firebird/MySQL 8 schon in 2.2).
+
 ## 2026-12-02 13:03 CET
 
 **Prompt:** «gerne, dann datagrappler ist das nnicht gut https://github.com/vonam-git/DataGrappler.git oder brauchst du eine gamegrappler, dann kannst du vielleicht den datagrappler erweitern?»

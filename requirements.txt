@@ -4,7 +4,7 @@ fastapi>=0.100
 uvicorn>=0.23
 pyyaml>=6.0
 # Datenbanktreiber (nur der verwendete wird wirklich gebraucht)
-pymysql>=1.1
+pymysql>=1.2.4
 cryptography>=42      # MySQL 8: Anmeldung mit caching_sha2_password ohne TLS
 psycopg2-binary>=2.9
 pymssql>=2.3          # SQL Server direkt, ohne ODBC-Treiber

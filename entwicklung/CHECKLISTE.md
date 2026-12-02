@@ -4,7 +4,6 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Offen
 
-- [ ] Dependabot-PRs #2–#8 prüfen und mergen (Mindestversionen der Pakete, upload-artifact v7)
 - [ ] Kundenaufträge: weitere Aufträge (z.B. Minecraft, Pokémon) bei Bedarf in `web/js/auftraege.js`
 - [ ] Playwright im CI (`e2e_browser.py`) laufen lassen, bisher nur lokal
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
@@ -16,6 +15,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] Dependabot-PRs #2–#8 als Version 2.4.1 übernommen; künftige PRs auf develop
 - [x] Version 2.4: nur gepflegte Python-Versionen (3.11 bis neueste), CI und Installer mit neuestem Python
 - [x] Version 2.3: Kundenaufträge in der Werkstatt (Benutzer, Gruppen, Rechte, versteckte Pfade pro Auftrag)
 - [x] DataGrappler 1.1: Super League (`ch.1`, `ch.2`) über Football.TXT; m141-auftrag: vier Fussball-Varianten

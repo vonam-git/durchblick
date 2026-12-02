@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.4.1 – Aktuelle Pakete
+
+- Mindestversionen angehoben (Dependabot): uvicorn 0.55, cryptography 50.0.2, pymysql 1.2.4, psycopg2-binary 2.9.13,
+  pymssql 2.4.6, pip-audit 2.10.1; Installer-Build mit `actions/upload-artifact` v7.
+- Dependabot schlägt Updates künftig für `develop` vor.
+
 ## 2.4 – Nur noch aktuelle Python-Versionen
 
 - Der Windows-Installer enthält immer das **neueste Python** (zurzeit 3.15). Der Build bricht ab, wenn nicht das

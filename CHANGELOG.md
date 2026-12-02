@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.4.2 – Git-Dateien in Rohdaten
+
+- Werkstatt 1 überspringt `.gitignore`, `.gitkeep` und `.gitattributes` wie andere Systemdateien. Sie landeten
+  sonst als `gitignore` mit unbekanntem Typ im Archiv (gefunden beim Durchspielen der Fussball-Varianten).
+
 ## 2.4.1 – Aktuelle Pakete
 
 - Mindestversionen angehoben (Dependabot): uvicorn 0.55, cryptography 50.0.2, pymysql 1.2.4, psycopg2-binary 2.9.13,

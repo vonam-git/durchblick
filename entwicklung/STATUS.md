@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 14:07 CET
+
+**Prompt:** «wenn grün, main pushen» und «was ist der aktuelle stand»
+
+**Zusammenfassung:** CI für 2.4 grün (pruefen und datenbanken mit 3.11 und 3.15.2, Installer mit 3.15.2); `main`
+nachgezogen, Release `v2.4` mit `Durchblick-Setup-2.4.exe` veröffentlicht. DataGrappler `main` (1.3.0) grün.
+Dependabot hat 7 Pull Requests geöffnet (#2–#8, alle Prüfungen grün), noch nicht gemergt.
+
 ## 2026-12-02 13:55 CET
 
 **Prompt:** «bitte keine alten python mehr verwenden in keinem projekt»

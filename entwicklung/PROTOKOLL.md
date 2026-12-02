@@ -14,19 +14,7 @@ gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN
 
 ## Offene Punkte
 
-- [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
-- [ ] Tool «gamegrab» in eigenem Repo bauen (Anweisung siehe Eintrag 2026-11-10, Teil 3), **nicht** in Durchblick
-- [ ] Prüfen, ob openfootball die Schweizer Super League enthält
-- [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
-- [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
-- [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
-- [x] Weitere DBMS anbinden: SQL Server direkt (`pymssql`), Oracle direkt (`oracledb`), Firebird (`firebirdsql`) – Version 2.2
-- [x] CI-Lauf «datenbanken» (echte Server in Containern) abwarten und Fehler beheben, danach Release 2.2
-- [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [x] m141-auftrag: DBMS-Katalog und Anhänge auf Durchblick 2.2 nachführen (SQL Server/Oracle ohne ODBC, Firebird «ja»)
-- [x] MySQL 8: `cryptography` in `requirements.txt` aufnehmen (`caching_sha2_password` ohne TLS)
-- [x] CI: echte DB-Tests mit Service-Containern (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle Free, Firebird)
-- [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
+Die offenen Punkte stehen in [`CHECKLISTE.md`](CHECKLISTE.md).
 
 ---
 

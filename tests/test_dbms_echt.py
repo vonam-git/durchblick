@@ -191,6 +191,8 @@ def _verbinden(cfg: dict, warten: int = 300):
     while True:
         try:
             return db.connect(cfg)
+        except (TypeError, AttributeError, SyntaxError, RuntimeError, ValueError):
+            raise  # Fehler im Programm oder fehlendes Modul: warten hilft nicht
         except Exception:
             if time.time() > ende:
                 raise

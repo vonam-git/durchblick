@@ -19,35 +19,8 @@ const SKIP_JUNK = true;
 const RANDOM_TIMES = true;
 const HIDE_BIRTHDAY = true;
 
-/* ============================================================
-   Benutzer- und Gruppenzuordnung mit IDs gemaess Vorgabe:
-
-   admin    : uid 1001, Gruppe admin_L    (gid 99)
-   traeumer : uid 1000, Gruppe traeumer_L (gid 98)
-   gamer    : uid 999,  Gruppe admin_L    (gid 99)
-   coder    : uid 998,  Gruppe coder_L    (gid 97)
-
-   Berechtigungen: admin 700, traeumer 750, gamer 770, coder 755
-   Die Zuordnung erfolgt ueber den Verzeichnisnamen im Pfad.
-   mode wird wie Pythons oct(st_mode) formatiert (0o1007xx).
-   ============================================================ */
-const USER_RULES = {
-  'admin':    { user: 'admin',    uid: 1001, group: 'admin_L',    gid: 99, mode: '0o100700' },
-  'traeumer': { user: 'traeumer', uid: 1000, group: 'traeumer_L', gid: 98, mode: '0o100750' },
-  'träumer':  { user: 'traeumer', uid: 1000, group: 'traeumer_L', gid: 98, mode: '0o100750' },
-  'gamer':    { user: 'gamer',    uid: 999,  group: 'admin_L',    gid: 99, mode: '0o100770' },
-  'coder':    { user: 'coder',    uid: 998,  group: 'coder_L',    gid: 97, mode: '0o100755' }
-};
-
-/* Fallback fuer Dateien ausserhalb der vier Benutzerverzeichnisse */
-const DEFAULT_OWNER = { user: 'traeumer', uid: 1000, group: 'traeumer_L', gid: 98, mode: '0o100750' };
-
-function ownerForPath(p) {
-  for (const seg of p.split('/')) {
-    if (USER_RULES[seg]) return USER_RULES[seg];
-  }
-  return DEFAULT_OWNER;
-}
+/* Benutzer, Gruppen, Rechte und versteckte Pfade kommen aus dem gewählten
+   Kundenauftrag (auftraege.js: ownerForPath, verstecktePfade). */
 
 /* ============================================================
    MD5-Implementierung (reines JavaScript nach RFC 1321).
@@ -639,13 +612,14 @@ document.addEventListener('DOMContentLoaded', () => {
         const enc = new TextEncoder();
 
         currentFile.textContent = '📄 Geburtstagsdateien werden versteckt...';
+        const versteckt = verstecktePfade(prefix, stamp);
         await addRow(enc.encode(txtContent), {
-          path: '/' + prefix + 'Files/gamer/wesnoth-1.14.7/data/' + stamp + '.txt',
+          path: versteckt.txt,
           type: 'text/plain',
           time: randomRecentTimestamp()
         });
         await addRow(enc.encode(htmlContent), {
-          path: '/' + prefix + 'Files/admin/licenses/hidden/' + stamp + '.html',
+          path: versteckt.html,
           type: 'text/html',
           time: randomRecentTimestamp()
         });

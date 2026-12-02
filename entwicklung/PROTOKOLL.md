@@ -222,6 +222,28 @@ DataGrappler `081a7fe`, m141-auftrag `494a750`
 
 ---
 
+## 2026-12-02 13:39 · Version 2.3: Kundenaufträge in der Werkstatt
+
+**Anfrage:** Benutzer und Gruppen pro Kundenauftrag passend machen und die Daten beim Generieren entsprechend
+beschreiben; DataGrappler auf aktuelle Ubuntu- und Python-Versionen setzen und prüfen, dass immer das Aktuelle läuft.
+
+**Ergebnis**
+
+- `web/js/auftraege.js`: SurseeData (Standard, unverändert), eSport-Verein (vorstand, coach, gamer, media),
+  Fussballverein (praesident, kassier, mitglied, gast) mit uid/gid, Rechten, Rollen und eigenen versteckten Pfaden.
+  Werkstatt: Auswahl oben + Tabelle; Schritt 1 Benutzerliste, Schritt 2 Besitzer/Rechte/versteckte Pfade, Schritt 3
+  gleiche Regeln und Hinweis bei CSV eines anderen Auftrags. `docs/` nennt keine versteckten Pfade (Lösung schützen).
+- Tests: `tests/js/auftraege.test.mjs`, `test_web.py`, Browsertest mit zweitem Durchgang «Fussballverein» (lokal grün,
+  Chromium aus dem Playwright-Cache über `CHROME=`).
+- DataGrappler 1.2.0: CI auf `ubuntu-latest` (26.04) mit Python 3.x + `check-latest` (3.15.2) und 3.10, Abbruch wenn
+  nicht neuestes Python, wöchentlich, Dependabot; `gamegrab` nennt den passenden Kundenauftrag. Push-Events lösen dort
+  keine Actions-Läufe aus (manuell gestartet: grün) – offen.
+- m141-auftrag: `werkstatt.*` pro Variante, Kontrolltext mit den Pfaden der Variante, Test gegen `auftraege.js`.
+
+**Commits:** siehe `git log` (Version 2.3); DataGrappler und m141-auftrag siehe deren `STATUS.md`
+
+---
+
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):
 
 ## JJJJ-MM-TT HH:MM · Kurztitel

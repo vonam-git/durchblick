@@ -694,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const files = await buildDemoFiles(p => { el.demo.textContent = '⏳ Erzeuge Beispieldaten … ' + Math.round(p * 100) + '%'; });
       fromFileList(files, '🎲 Beispiel-Rohdaten «Game-Shop» (fiktiv)');
       el.mode.value = 'sort';
-      el.user.value = 'gamer';
+      el.user.value = auftrag().projekt;
       el.project.value = 'game_shop';
       el.mode.dispatchEvent(new Event('change'));
     } catch (err) { showErr('Beispieldaten konnten nicht erzeugt werden: ' + err.message); }

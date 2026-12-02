@@ -143,9 +143,15 @@ def test_static_traversal(client):
 
 
 def test_static_files(client):
-    for f in ["js/app.js", "js/generator.js", "js/checker.js", "js/compressor.js",
+    for f in ["js/app.js", "js/auftraege.js", "js/generator.js", "js/checker.js", "js/compressor.js",
               "js/zipwriter.js", "css/app.css", "themes/arcade.css"]:
         assert client.get("/static/" + f).status_code == 200, f
+
+
+def test_kundenauftraege_vor_generator_geladen(client):
+    html = client.get("/").text
+    assert 'id="werkstattAuftrag"' in html
+    assert html.index("/static/js/auftraege.js") < html.index("/static/js/generator.js")
 
 
 def test_limits(client):

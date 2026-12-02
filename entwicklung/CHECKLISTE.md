@@ -4,6 +4,8 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Offen
 
+- [ ] Kundenaufträge: weitere Aufträge (z.B. Minecraft, Pokémon) bei Bedarf in `web/js/auftraege.js`
+- [ ] Playwright im CI (`e2e_browser.py`) laufen lassen, bisher nur lokal
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
@@ -14,6 +16,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] Version 2.3: Kundenaufträge in der Werkstatt (Benutzer, Gruppen, Rechte, versteckte Pfade pro Auftrag)
 - [x] DataGrappler 1.1: Super League (`ch.1`, `ch.2`) über Football.TXT; m141-auftrag: vier Fussball-Varianten
 - [x] «gamegrab» im eigenen Repo `vonam-git/DataGrappler` (6 Adapter, 61 Tests grün, Stand 2026-11-10)
 - [x] Geprüft: openfootball hat die Super League, aber nur als TXT (siehe oben)

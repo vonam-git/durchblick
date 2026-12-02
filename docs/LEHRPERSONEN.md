@@ -16,6 +16,20 @@ Die Werkstatt erzeugt das bekannte CSV-Format des Datensatzgenerators (14 Spalte
 | 7 | Benutzer und Rechte (`GRANT`), Backup und Restore |
 | 8 | Gestaltung, Präsentation, Reflexion Datenschutz |
 
+## Kundenaufträge (ab 2.3)
+
+Oben in der Werkstatt wählen die Lernenden den Kundenauftrag. Er legt Benutzer,
+Gruppen, uid/gid, Rechte und die Ablage der versteckten Geburtstagsdateien fest, in allen drei Schritten gleich:
+
+| Auftrag | Benutzer (Standard ★) | passt zu |
+|---|---|---|
+| SurseeData AG – Dateiarchiv (Standard) | admin, traeumer ★, gamer, coder | bisheriger Auftrag, unverändert |
+| eSport-Verein – Medienarchiv | vorstand, coach, gamer, media ★ | Fortnite-Rohdaten (DataGrappler) |
+| Fussballverein – Saisonarchiv | praesident, kassier, mitglied, gast ★ | Fussball-Rohdaten (DataGrappler) |
+
+Die Wahl wird im Browser gespeichert. Die Prüfung (Schritt 3) meldet, wenn eine CSV zu einem anderen Auftrag
+gehört. Neue Aufträge kommen in `web/js/auftraege.js` (der Test `tests/js/auftraege.test.mjs` prüft sie).
+
 ## Rohdaten der Lehrperson ergänzen
 
 Lernende können Ihr bisheriges Rohdaten-ZIP in Werkstatt 1 unter «bestehendes Rohdaten-ZIP ergänzen» auswählen. Die Einträge werden **unverändert** (ohne Entpacken) übernommen, die eigenen Dateien kommen unter `<gemeinsamer Ordner>/Files/<benutzer>/<projekt>/` dazu. Pfade wie `/opt/frigg/admin/projekt.txt` bleiben dadurch erhalten.
@@ -36,7 +50,7 @@ Der Windows-Installer wird bei jedem Push auf `main` automatisch von GitHub Acti
 - Daten der Lernenden in `Dokumente\Durchblick` (Config, `theme/`, `docs/`). Bleiben bei Update und Deinstallation erhalten.
 - Stille Verteilung durch die Schul-IT:
   ```
-  Durchblick-Setup-2.2.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
+  Durchblick-Setup-2.3.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
   ```
   Für alle Benutzer (mit Admin-Rechten): `/ALLUSERS` statt `/CURRENTUSER`.
 - Der Installer ist nicht code-signiert. SmartScreen warnt darum beim ersten Mal. Wer das vermeiden will, signiert die EXE mit einem Zertifikat der Schule (`signtool`) oder lässt sie von der Schul-IT freigeben.

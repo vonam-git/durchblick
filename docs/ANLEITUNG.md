@@ -22,7 +22,7 @@ Diese Anleitung führt dich Schritt für Schritt von deinen eigenen Rohdaten bis
 
 ## 0. Installieren und starten
 
-**Windows:** `Durchblick-Setup-2.4.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
+**Windows:** `Durchblick-Setup-2.4.1.exe` von den [Releases](https://github.com/vonam-git/durchblick/releases/latest) herunterladen, doppelklicken, installieren. Bei der Warnung «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**. Danach **Durchblick** im Startmenü öffnen.
 
 **macOS / Linux:** Repository herunterladen und `Durchblick-starten.command` doppelklicken (siehe [README](../README.md#installation)).
 

@@ -6,6 +6,16 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 14:14 CET
+
+**Prompt:** «ja, dependabot PRs mergen wenn grün, vorher noch was muss ich unter settings machen bei datagrappler»
+
+**Zusammenfassung:** Die 7 Dependabot-PRs (#2–#8) zielten auf `main`; ein Merge dort hätte `develop` übersprungen
+und den Installer im bestehenden Release `v2.4` ersetzt. Darum alle Änderungen gemeinsam auf `develop` als
+Version 2.4.1 übernommen (Mindestversionen, `upload-artifact` v7), `dependabot.yml` mit `target-branch: develop`.
+Lokal grün mit 3.11, 3.14, 3.15. PRs nach dem Release mit Verweis geschlossen. DataGrappler: Einstellungen per API
+unauffällig, Workflow aus-/eingeschaltet, Push löst weiterhin nichts aus – Nutzer soll im Actions-Tab nach einem Hinweis schauen.
+
 ## 2026-12-02 14:07 CET
 
 **Prompt:** «wenn grün, main pushen» und «was ist der aktuelle stand»

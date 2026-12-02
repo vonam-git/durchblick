@@ -21,9 +21,9 @@ gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN
 - [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [x] Weitere DBMS anbinden: SQL Server direkt (`pymssql`), Oracle direkt (`oracledb`), Firebird (`firebirdsql`) – Version 2.2
-- [ ] CI-Lauf «datenbanken» (echte Server in Containern) abwarten und Fehler beheben, danach Release 2.2
+- [x] CI-Lauf «datenbanken» (echte Server in Containern) abwarten und Fehler beheben, danach Release 2.2
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [ ] m141-auftrag: DBMS-Katalog und Anhänge auf Durchblick 2.2 nachführen (SQL Server/Oracle ohne ODBC, Firebird «ja»)
+- [x] m141-auftrag: DBMS-Katalog und Anhänge auf Durchblick 2.2 nachführen (SQL Server/Oracle ohne ODBC, Firebird «ja»)
 - [x] MySQL 8: `cryptography` in `requirements.txt` aufnehmen (`caching_sha2_password` ohne TLS)
 - [x] CI: echte DB-Tests mit Service-Containern (MariaDB, MySQL, PostgreSQL, SQL Server, Oracle Free, Firebird)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
@@ -190,6 +190,27 @@ Gratis-DBMS anbinden: SQLite, SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, ev
   (lokal mit SQLite grün), CI-Job «datenbanken» mit 6 Containern auf Python 3.9 und 3.13.
 - Version 2.2 (APP_VERSION, Inno Setup, CHANGELOG, README, Anleitung). `scripts/pruefen.sh` grün.
 - Gepusht: `6b06752`, `b97bb90` auf `develop` und `main` (nur Protokoll, kein Installer-Build).
+
+---
+
+## 2026-12-02 07:03 · CI grün gegen 7 DBMS, Release 2.2
+
+**Anfrage:** `develop` pushen, damit die CI gegen echte Datenbanken prüft; danach Release 2.2 auf `main`
+und den Auftrag im Repo `m141-auftrag` pushen (beides freigegeben).
+
+**Ergebnis**
+
+- CI war schon vorher rot: `ubuntu-latest` ist jetzt Ubuntu 26.04, dort fehlt Python 3.9.
+  Beide Jobs laufen fest auf `ubuntu-24.04`.
+- `firebirdsql` ab 1.4.7 braucht Python 3.10 (ohne `python_requires`): für 3.9 auf `<1.4.7` festgelegt.
+  `test_dbms_echt.py` bricht bei Programmierfehlern sofort ab statt 300 s zu warten.
+- Ergebnis: «pruefen» 3.9/3.13 grün, «datenbanken» 35/35 auf 3.9 und 3.13 (MariaDB, MySQL, PostgreSQL,
+  SQL Server, Oracle, Firebird, SQLite), Installer-Build grün.
+- `main` per Fast-Forward nachgezogen (PR #1 «Develop» damit erledigt), Release `v2.2` durch die CI.
+- `m141-auftrag`: `260d358` Auftrag auf Durchblick 2.2 gepusht.
+
+**Commits:** `23e9eed` Version 2.2: SQL Server, Oracle und Firebird direkt ·
+`e16c9b7` CI: Runner fest auf Ubuntu 24.04 · `534c5c1` Firebird-Treiber auf Python 3.9 festlegen
 
 ---
 

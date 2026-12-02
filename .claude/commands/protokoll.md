@@ -11,7 +11,7 @@ Schema in `CLAUDE.md` (Abschnitt «Protokoll führen»):
 3. Den Eintrag oberhalb der Vorlage (`<!-- Vorlage …`) und nach dem letzten Eintrag
    einfügen: Überschrift `## <Zeit> · <Kurztitel>`, Anfrage(n), Ergebnis kurz
    zusammengefasst, Commits.
-4. Im Abschnitt «Offene Punkte» Erledigtes abhaken und Neues ergänzen.
+4. In `entwicklung/CHECKLISTE.md` Erledigtes abhaken und Neues ergänzen.
 5. Das Protokoll committen (Titel «Protokoll: <Kurztitel>») und auf `develop` pushen.
    Falls `main` mit `develop` gleich ist, auch `main` nachziehen. Bei reinen
    `.md`-Änderungen wird kein Installer gebaut.

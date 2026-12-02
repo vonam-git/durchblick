@@ -7,7 +7,8 @@ das Ergebnis in einer Weboberfläche, die sie mit eigenem CSS gestalten.
 
 ## Zuerst lesen
 
-1. `entwicklung/PROTOKOLL.md`: was bisher gemacht wurde und welche Punkte noch offen sind
+1. `entwicklung/PROTOKOLL.md` (Sitzungen), `entwicklung/STATUS.md` (jeder Prompt, neueste oben) und
+   `entwicklung/CHECKLISTE.md` (offene Punkte)
 2. `README.md` und `docs/LEHRPERSONEN.md`: Überblick, Installation, Verteilung an Lernende
 3. `CHANGELOG.md`: Versionen
 4. `entwicklung/UEBERNAHME.md`: Einrichtung auf einem neuen Rechner
@@ -24,7 +25,8 @@ vor der Vorlage. Er enthält:
 - das Ergebnis zusammengefasst, nicht jeden Schritt
 - die Commits (Kurz-Hash und Titel)
 
-Erledigte offene Punkte abhaken, neue ergänzen. Das Protokoll mit der Arbeit zusammen committen.
+Erledigte offene Punkte in `entwicklung/CHECKLISTE.md` abhaken, neue ergänzen. Jeden Prompt zusätzlich
+in `entwicklung/STATUS.md` festhalten (neueste oben); nicht in `docs/`, das geht an die Lernenden. Das Protokoll mit der Arbeit zusammen committen.
 
 ## Aufbau
 

@@ -54,6 +54,8 @@ function cleanSegment(seg) {
   let s = seg.normalize('NFC').replace(/[äöüÄÖÜßéèêàç]/g, c => map[c]);
   s = s.normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase();
   s = s.replace(/[^a-z0-9._-]+/g, '_').replace(/_+/g, '_').replace(/^[_.-]+|[_-]+$/g, '');
+  // auch vor der Endung kein '_' oder '-': «turnier_.mp4» -> «turnier.mp4»
+  s = s.replace(/[_-]+\.(?=[a-z0-9]+$)/, '.');
   return s || 'datei';
 }
 

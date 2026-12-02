@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.4.3 – Dateinamen ohne «_» vor der Endung
+
+- Werkstatt 1: «Mein Tanz (Turnier).mp4» wird zu `mein_tanz_turnier.mp4` statt `mein_tanz_turnier_.mp4`
+  (gefunden beim Durchspielen der Fortnite-Variante mit eigenem Clip).
+- Neuer Node-Test `tests/js/dateinamen.test.mjs` für Dateinamen und übersprungene Systemdateien.
+
 ## 2.4.2 – Git-Dateien in Rohdaten
 
 - Werkstatt 1 überspringt `.gitignore`, `.gitkeep` und `.gitattributes` wie andere Systemdateien. Sie landeten

@@ -5,8 +5,8 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 ## Offen
 
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
-- [ ] Tool «gamegrab» in eigenem Repo bauen (Anweisung siehe Eintrag 2026-11-10, Teil 3), **nicht** in Durchblick
-- [ ] Prüfen, ob openfootball die Schweizer Super League enthält
+- [ ] DataGrappler: Super League (`ch.1`) anbinden. Gibt es bei openfootball nur als Football.TXT in `openfootball/europe/switzerland` (2014-15 bis 2024-25, 2026-27; ohne 2025-26), nicht in `football.json`. Braucht einen TXT-Parser in `gamegrab`
+- [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
 - [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
@@ -15,6 +15,8 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] «gamegrab» im eigenen Repo `vonam-git/DataGrappler` (6 Adapter, 61 Tests grün, Stand 2026-11-10)
+- [x] Geprüft: openfootball hat die Super League, aber nur als TXT (siehe oben)
 - [x] Weitere DBMS anbinden: SQL Server direkt (`pymssql`), Oracle direkt (`oracledb`), Firebird (`firebirdsql`) – Version 2.2
 - [x] CI-Lauf «datenbanken» (echte Server in Containern) abwarten und Fehler beheben, danach Release 2.2
 - [x] m141-auftrag: DBMS-Katalog und Anhänge auf Durchblick 2.2 nachführen (SQL Server/Oracle ohne ODBC, Firebird «ja»)

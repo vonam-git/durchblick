@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 14:30 CET
+
+**Prompt:** «was ist der aktuelle stand» (vorher: «in actions war ein hinweis»)
+
+**Zusammenfassung:** Release `v2.4.1` veröffentlicht, Dependabot-PRs #2–#8 übernommen und geschlossen, Dependabot
+läuft jetzt auf `develop` (keine offenen PRs). DataGrappler: Push-Läufe funktionieren nach Bestätigung des Hinweises
+im Actions-Tab. Alle drei Repos sauber und gepusht, CI grün. Stand berichtet.
+
 ## 2026-12-02 14:14 CET
 
 **Prompt:** «ja, dependabot PRs mergen wenn grün, vorher noch was muss ich unter settings machen bei datagrappler»

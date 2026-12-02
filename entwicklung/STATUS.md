@@ -6,6 +6,13 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 13:03 CET
+
+**Prompt:** «gerne, dann datagrappler ist das nnicht gut https://github.com/vonam-git/DataGrappler.git oder brauchst du eine gamegrappler, dann kannst du vielleicht den datagrappler erweitern?»
+
+**Zusammenfassung:** `develop` gepusht, `main` per Fast-Forward nachgezogen (nur Markdown, kein Installer-Build).
+DataGrappler geprüft: Das Repo enthält «gamegrab» bereits; ein separates Tool braucht es nicht.
+
 ## 2026-12-02 13:00 CET
 
 **Prompt:** «das passt so»

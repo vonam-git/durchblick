@@ -15,6 +15,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] Dependabot-PRs #9–#13 als Version 2.4.4 übernommen
 - [x] Dependabot-PRs #2–#8 als Version 2.4.1 übernommen; künftige PRs auf develop
 - [x] Version 2.4: nur gepflegte Python-Versionen (3.11 bis neueste), CI und Installer mit neuestem Python
 - [x] Version 2.3: Kundenaufträge in der Werkstatt (Benutzer, Gruppen, Rechte, versteckte Pfade pro Auftrag)

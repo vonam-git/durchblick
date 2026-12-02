@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 17:21 CET
+
+**Prompt:** «weitermachen»
+
+**Zusammenfassung:** `main` auf 2.4.3 nachgezogen (CI auf `develop` war grün). Die neuen Dependabot-PRs #9–#13
+(pyyaml, pyodbc, oracledb, httpx, bandit; alle grün, Ziel `develop`) gesammelt als Version 2.4.4 übernommen,
+Versionsangaben in README/Doku nachgeführt, `pruefen.sh` grün. PRs nach dem Push geschlossen.
+
 ## 2026-12-02 14:58 CET
 
 **Prompt:** «fortnite-variante auch ganz durchspielen»

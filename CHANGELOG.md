@@ -1,5 +1,10 @@
 # Änderungen
 
+## 2.4.4 – Aktuelle Pakete
+
+- Mindestversionen angehoben (Dependabot #9–#13): pyyaml 6.0.4, oracledb 26.2.0, pyodbc 5.5.0,
+  für die Entwicklung httpx 0.29.0 und bandit 1.9.4.
+
 ## 2.4.3 – Dateinamen ohne «_» vor der Endung
 
 - Werkstatt 1: «Mein Tanz (Turnier).mp4» wird zu `mein_tanz_turnier.mp4` statt `mein_tanz_turnier_.mp4`

@@ -255,9 +255,10 @@ DataGrappler; Fussball-Varianten und Fortnite-Variante einmal ganz durchspielen.
 - 2.4.1: Dependabot-PRs #2–#8 über `develop` übernommen (Release v2.4 bleibt unverändert), künftig `target-branch: develop`.
 - DataGrappler: Push-Läufe fehlten, weil Workflows im Actions-Tab freigegeben werden mussten (Nutzer hat bestätigt).
 - 2.4.2: Durchspielen aller vier Ligen fand drei Lücken (Autor-Abfrage, `.gitignore` im Archiv, leere CSV), alle behoben.
+- 2.4.4: Dependabot-PRs #9–#13 gesammelt übernommen (pyyaml, pyodbc, oracledb, httpx, bandit).
 - 2.4.3: Fortnite-Variante durchgespielt; Dateinamen ohne «_» vor der Endung, DataGrappler überspringt «null»-Einträge.
 
-**Commits:** `802e6ec` Version 2.4 · `9fbc06d` Version 2.4.1 · `db62765` Version 2.4.2 · Version 2.4.3 (dieser Stand)
+**Commits:** `802e6ec` Version 2.4 · `9fbc06d` Version 2.4.1 · `db62765` Version 2.4.2 · `ee48f5a` Version 2.4.3 · Version 2.4.4 (Dependabot #9–#13, dieser Stand)
 
 ---
 

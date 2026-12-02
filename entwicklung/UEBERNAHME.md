@@ -50,7 +50,7 @@ Die folgenden Abschnitte beschreiben dasselbe ausführlich, auch für Windows un
 
 ```powershell
 winget install --id Git.Git -e
-winget install --id Python.Python.3.12 -e
+winget install --id Python.Python.3.15 -e   # immer die neueste Python-Version nehmen
 winget install --id OpenJS.NodeJS.LTS -e    # für die JavaScript-Prüfungen
 ```
 
@@ -92,7 +92,7 @@ ein Browserfenster).
 **Windows** (PowerShell, im Ordner `durchblick`):
 
 ```powershell
-py -3.12 -m venv .venv
+py -3 -m venv .venv      # neuestes installiertes Python, mindestens 3.11
 .venv\Scripts\python -m pip install -r requirements-dev.txt
 ```
 

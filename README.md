@@ -25,7 +25,7 @@ Läuft auf Ubuntu, macOS und Windows. Datenbanken: MariaDB, MySQL, PostgreSQL, S
 
 ### Windows: Installer (empfohlen) 🪟
 
-1. Unter **[Releases](https://github.com/vonam-git/durchblick/releases/latest)** die Datei `Durchblick-Setup-2.3.exe` herunterladen.
+1. Unter **[Releases](https://github.com/vonam-git/durchblick/releases/latest)** die Datei `Durchblick-Setup-2.4.exe` herunterladen.
 2. Doppelklicken. Meldet Windows «Der Computer wurde durch Windows geschützt»: **Weitere Informationen** → **Trotzdem ausführen**.
 3. Installieren. **Python und alle Module sind bereits enthalten**, es braucht **keine Admin-Rechte**.
 4. **Durchblick** im Startmenü oder auf dem Desktop starten.
@@ -42,7 +42,7 @@ Repository herunterladen (grüner Knopf «Code» → «Download ZIP») und entpa
 | macOS | `Durchblick-starten.command` doppelklicken (beim ersten Mal: Rechtsklick → Öffnen) |
 | Linux | `./Durchblick-starten.command` |
 
-Beim ersten Start wird automatisch eine Python-Umgebung (`.venv`) eingerichtet und alles installiert (1–2 Minuten). Voraussetzung: Python 3.9+ von [python.org](https://www.python.org/downloads/), unter Ubuntu `sudo apt install python3-tk python3-venv`.
+Beim ersten Start wird automatisch eine Python-Umgebung (`.venv`) eingerichtet und alles installiert (1–2 Minuten). Voraussetzung: Python 3.11 oder neuer (am besten die neueste Version) von [python.org](https://www.python.org/downloads/), unter Ubuntu `sudo apt install python3-tk python3-venv`.
 
 <details>
 <summary>Manuell im Terminal (für Fortgeschrittene)</summary>
@@ -163,7 +163,7 @@ Installer selbst bauen (unter Windows):
 ```powershell
 python -m pip install -r requirements.txt pyinstaller
 pyinstaller installer\durchblick.spec --noconfirm
-iscc /DAppVersion=2.3 installer\durchblick.iss      # Inno Setup 6
+iscc /DAppVersion=2.4 installer\durchblick.iss      # Inno Setup 6
 ```
 
 ## Lizenz und Dank

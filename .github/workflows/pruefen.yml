@@ -1,27 +1,39 @@
 name: Prüfen
 
+# Läuft immer auf dem neuesten Ubuntu und dem neuesten Python (3.x, check-latest), dazu mit der ältesten
+# noch gepflegten Version (3.11, Pflege bis Oktober 2027). Jeden Montag automatisch, damit neue Versionen
+# sofort geprüft werden. Ältere Python-Versionen werden nicht mehr unterstützt.
 on:
   push:
     branches: [main, develop]
   pull_request:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
   pruefen:
-    runs-on: ubuntu-24.04   # ubuntu-latest (26.04) hat kein Python 3.9 mehr
+    runs-on: ubuntu-latest
     strategy:
       matrix:
-        python: ["3.9", "3.13"]
+        python: ["3.11", "3.x"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        id: py
         with:
           python-version: ${{ matrix.python }}
-      - uses: actions/setup-node@v4
+          check-latest: true
+      - name: Neuestes Python?
+        if: matrix.python == '3.x'
+        run: python scripts/neueste_versionen.py --python "${{ steps.py.outputs.python-version }}"
+      - uses: actions/setup-node@v7
         with:
-          node-version: "22"
+          node-version: "lts/*"
+          check-latest: true
       - name: Abhängigkeiten
         run: python -m pip install -r requirements-dev.txt
       - name: Tests und Sicherheits-Scans
@@ -29,12 +41,12 @@ jobs:
 
   # Durchblick gegen echte Datenbankserver (Container). Siehe tests/test_dbms_echt.py
   datenbanken:
-    runs-on: ubuntu-24.04   # ubuntu-latest (26.04) hat kein Python 3.9 mehr
+    runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        python: ["3.9", "3.13"]
+        python: ["3.11", "3.x"]
     services:
       mariadb:
         image: mariadb:11.4
@@ -88,10 +100,11 @@ jobs:
       DURCHBLICK_ECHT_ORACLE: "DBI:Oracle:service=FREEPDB1;host=127.0.0.1;port=1521|test|Test1234!"
       DURCHBLICK_ECHT_FIREBIRD: "DBI:Firebird:database=/var/lib/firebird/data/m141.fdb;host=127.0.0.1;port=3050|SYSDBA|Test1234!"
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          check-latest: true
       - name: Abhängigkeiten
         run: python -m pip install -r requirements-dev.txt
       - name: Tests gegen echte Datenbanken

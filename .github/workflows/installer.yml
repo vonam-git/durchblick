@@ -16,11 +16,17 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
+      # Installer immer mit dem neuesten Python bauen (es steckt im Programm)
+      - uses: actions/setup-python@v7
+        id: py
         with:
-          python-version: "3.12"
+          python-version: "3.x"
+          check-latest: true
+
+      - name: Neuestes Python?
+        run: python scripts/neueste_versionen.py --python "${{ steps.py.outputs.python-version }}"
 
       - name: Version lesen
         id: ver

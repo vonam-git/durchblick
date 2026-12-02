@@ -6,6 +6,17 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 13:55 CET
+
+**Prompt:** «bitte keine alten python mehr verwenden in keinem projekt»
+
+**Zusammenfassung:** Version 2.4: Mindestversion Python 3.11 (3.9 und 3.10 ohne Pflege seit Oktober 2025/2026).
+CI auf `ubuntu-latest` mit 3.11 und `3.x` + `check-latest` (auch Job «datenbanken»), Abbruch wenn nicht neuestes
+Python (`scripts/neueste_versionen.py`), wöchentlicher Lauf, Dependabot. Installer mit neuestem Python (statt 3.12).
+Startskripte (.bat/.command) melden zu altes Python, Doku/README/UEBERNAHME/CLAUDE.md nachgeführt, `firebirdsql`
+ohne 3.9-Sonderfall. Lokal geprüft mit 3.11.18, 3.14 und 3.15.2: alles grün. Gleiche Regel in DataGrappler (1.3.0)
+und m141-auftrag (`bauen.py` bricht unter 3.11 ab); globale Regel in der persönlichen CLAUDE.md ergänzt.
+
 ## 2026-12-02 13:39 CET
 
 **Prompt:** «du kannst gerne die bentuzer ung benutzergruppen pro auftrag und so passend irgendwie anpassen und dann auch die daten beim genreriene so beschreiben, entsprechend den kundenaufträgen, damit dass irgendwie sinn macht, data grappler kaönntest du versionen auf aktuelle versionen setzen ubuntu und python das aktuelle enhemen und prüfen dassa es immer aktueles nimmt»

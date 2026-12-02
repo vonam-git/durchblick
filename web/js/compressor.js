@@ -22,7 +22,7 @@ const CMP = {
   AUDIO_EXT: ['mp3', 'wav', 'ogg', 'oga', 'm4a', 'aac', 'flac', 'opus', 'weba'],
   TEXT_EXT: ['txt', 'md', 'json', 'csv', 'xml', 'yml', 'yaml', 'html', 'htm', 'css',
     'js', 'sql', 'svg', 'ini', 'log', 'cfg', 'conf', 'py', 'java', 'c', 'h', 'cpp', 'sh'],
-  JUNK: ['.ds_store', 'thumbs.db', 'desktop.ini'],
+  JUNK: ['.ds_store', 'thumbs.db', 'desktop.ini', '.gitignore', '.gitkeep', '.gitattributes'],
   MAX_INPUT_FILES: 20000
 };
 

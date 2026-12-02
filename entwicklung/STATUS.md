@@ -6,6 +6,19 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 14:46 CET
+
+**Prompt:** «fussball-varianten einmal ganz durchspielen»
+
+**Zusammenfassung:** Alle vier Ligen (CH, DE, EN, ES) ganz durchgespielt: gamegrab (2 Saisons) → `projekt.txt` →
+Werkstatt 1–3 im Browser mit Auftrag «Fussballverein» → Import SQLite → Kontrolle. Ergebnis: 0 Fehler, 0 Warnungen,
+Besitzer mitglied/praesident richtig, versteckte Dateien per Kontroll-SQL gefunden, gleiche Wappen = gleicher Hash
+(CH 39 Pfade/28 Inhalte), Galerie zeigt die Wappen, keine Konsolenfehler. Gefunden und behoben: (1) Autor erscheint
+nur mit angepasster Abfrage `project.author` – Auftrag sagt es jetzt; (2) `.gitignore` von gamegrab landete als
+`gitignore` (Typ unbekannt) im Archiv – Werkstatt 1 überspringt Git-Dateien (2.4.2), gamegrab-ZIP ohne `.gitignore`;
+(3) leere `stadien.csv` – gamegrab schreibt leere Tabellen nicht mehr (1.3.1). Zweiter Durchlauf sauber.
+Skript: `m141-auftrag/werkzeuge/durchspielen.py`.
+
 ## 2026-12-02 14:30 CET
 
 **Prompt:** «was ist der aktuelle stand» (vorher: «in actions war ein hinweis»)

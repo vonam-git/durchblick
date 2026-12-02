@@ -202,6 +202,26 @@ und den Auftrag im Repo `m141-auftrag` pushen (beides freigegeben).
 
 ---
 
+## 2026-12-02 13:18 · Status-Protokoll, DataGrappler Super League, Fussball-Varianten
+
+**Anfragen:** Stand abfragen; globale Status-Regel einrichten (in `entwicklung/`, weil `docs/` an Lernende geht);
+DataGrappler prüfen (gamegrab neu bauen oder erweitern?); braucht Durchblick neue Kundendaten?; veraltete Punkte
+in m141-auftrag korrigieren und Varianten mit deutschem, spanischem, englischem und Schweizer Fussball; alles pushen.
+
+**Ergebnis**
+
+- `entwicklung/STATUS.md` (jeder Prompt) und `entwicklung/CHECKLISTE.md` (offene Punkte) eingeführt, `CLAUDE.md`
+  und `/protokoll` angepasst.
+- DataGrappler enthält gamegrab bereits (eigenes Repo, wie verlangt). Neu 1.1.0: Super League über Football.TXT.
+- Durchblick braucht keine neuen Kundendaten: Kunden sind Varianten in m141-auftrag, alle mit Modell «dateiarchiv».
+  Dort vier Fussball-Varianten ergänzt. Kein Code in Durchblick geändert.
+
+**Commits:** `580487b` Status-Protokoll und Checkliste in entwicklung/ · `0edfba0` Status: Push und DataGrappler ·
+`9e0f148` Checkliste: gamegrab erledigt … · `26e4de1` Status: Frage zu Kundendaten · dieser Protokoll-Commit;
+DataGrappler `081a7fe`, m141-auftrag `494a750`
+
+---
+
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):
 
 ## JJJJ-MM-TT HH:MM · Kurztitel

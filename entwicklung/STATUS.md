@@ -6,6 +6,18 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-02 13:18 CET
+
+**Prompt:** «1 und dann 2 und bitte deutschen fussball, spanischen fussball und englischen fussball und schweizer fussball
+und dann alels pushen was nötig in allen projekten die du machst, immer alles in einem status dokuemnt ablegen»
+
+**Zusammenfassung:** Keine Code-Änderung in Durchblick. Arbeit in den Nachbarprojekten, je mit eigener `STATUS.md`:
+
+- **DataGrappler** (`~/DataGrappler`, 1.1.0): Super League/Challenge League über Football.TXT (`ch.1`, `ch.2`), 65 Tests grün.
+- **m141-auftrag:** veraltete Punkte nach 2.2 korrigiert; vier Fussball-Varianten (CH, DE, EN, ES).
+  Werkstatt-Benutzer `gamer`, weil die Werkstatt nur admin, traeumer, gamer, coder kennt.
+- Alles gepusht: Durchblick `develop`/`main` (nur Markdown), DataGrappler `develop`/`main`, m141-auftrag `main`.
+
 ## 2026-12-02 13:07 CET
 
 **Prompt:** «braucht es für durchblick noch neue kundendaten?»

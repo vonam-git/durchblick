@@ -5,7 +5,6 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 ## Offen
 
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
-- [ ] DataGrappler: Super League (`ch.1`) anbinden. Gibt es bei openfootball nur als Football.TXT in `openfootball/europe/switzerland` (2014-15 bis 2024-25, 2026-27; ohne 2025-26), nicht in `football.json`. Braucht einen TXT-Parser in `gamegrab`
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
 - [ ] Python 3.14 offiziell unterstützen: in CI-Matrix (`pruefen.yml`) aufnehmen und `CLAUDE.md` anpassen
@@ -15,6 +14,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] DataGrappler 1.1: Super League (`ch.1`, `ch.2`) über Football.TXT; m141-auftrag: vier Fussball-Varianten
 - [x] «gamegrab» im eigenen Repo `vonam-git/DataGrappler` (6 Adapter, 61 Tests grün, Stand 2026-11-10)
 - [x] Geprüft: openfootball hat die Super League, aber nur als TXT (siehe oben)
 - [x] Weitere DBMS anbinden: SQL Server direkt (`pymssql`), Oracle direkt (`oracledb`), Firebird (`firebirdsql`) – Version 2.2

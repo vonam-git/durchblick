@@ -17,3 +17,13 @@
 *.command text eol=lf
 *.sh      text eol=lf
 *.iss     text eol=crlf
+
+# Version für Lernende: Diese Pfade fehlen in jedem «git archive» und in den
+# Quellcode-ZIPs der GitHub-Releases. tests/ enthält die Musterlösung.
+/tests                 export-ignore
+/entwicklung           export-ignore
+/scripts               export-ignore
+/.github               export-ignore
+/.claude               export-ignore
+/CLAUDE.md             export-ignore
+/requirements-dev.txt  export-ignore

@@ -29,7 +29,7 @@ from fastapi.staticfiles import StaticFiles
 import durchblick_db as db
 
 APP_NAME = "Durchblick"
-APP_VERSION = "2.4.4"
+APP_VERSION = "2.4.5"
 WEB_DIR = db.APP_DIR / "web"
 THEME_DIR = db.DATA_DIR / "theme"  # eigene Gestaltung (schreibbar)
 

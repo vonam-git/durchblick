@@ -6,6 +6,16 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 10:13 CET
+
+**Prompt:** «pppppppppppppppppunkt 2 und 5 bitte machen»
+
+**Zusammenfassung:** Version 2.4.5. Punkt 2: Browser-Test lokal grün, neuer CI-Job «browser» (Playwright/Chromium,
+Screenshots als Artefakt). Punkt 5: `tests/` (Musterlösung) und Entwicklungsdateien per `export-ignore` aus
+`git archive` und Release-ZIPs ausgeschlossen, Test `tests/test_lernende.py`, LEHRPERSONEN.md nachgeführt.
+Installer enthielt `tests/` schon vorher nicht. Offen: Repo ist öffentlich, die Lösung bleibt dort und in der
+Git-Geschichte sichtbar (neuer Punkt in der Checkliste).
+
 ## 2026-12-04 10:08 CET
 
 **Prompt:** «was sind offene aufgaben»

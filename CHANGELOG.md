@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2.4.5 – Browser-Test im CI, Lösung nicht im Archiv
+
+- Der Browser-Test `tests/e2e_browser.py` (Werkstatt 1–3, Import, Galerie, Aufträge) läuft jetzt bei jedem Push
+  im CI (Job «browser», Chromium über Playwright). Screenshots liegen als Artefakt bereit.
+- `tests/` (Musterlösung), `entwicklung/`, `scripts/`, `.github/` und `CLAUDE.md` sind `export-ignore`: Sie fehlen in
+  `git archive` und in den Quellcode-ZIPs der Releases. Neuer Test `tests/test_lernende.py` prüft das.
+- `docs/LEHRPERSONEN.md`: kürzerer Archiv-Befehl, Hinweis auf das öffentliche Repository.
+
 ## 2.4.4 – Aktuelle Pakete
 
 - Mindestversionen angehoben (Dependabot #9–#13): pyyaml 6.0.4, oracledb 26.2.0, pyodbc 5.5.0,

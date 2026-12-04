@@ -5,16 +5,17 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 ## Offen
 
 - [ ] Kundenaufträge: weitere Aufträge (z.B. Minecraft, Pokémon) bei Bedarf in `web/js/auftraege.js`
-- [ ] Playwright im CI (`e2e_browser.py`) laufen lassen, bisher nur lokal
 - [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
-- [ ] Vor dem Verteilen an Lernende: Lösung in `tests/` entfernen (Archiv-Befehl in `docs/LEHRPERSONEN.md`)
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
+- [ ] Entscheiden: Musterlösung ganz aus dem öffentlichen Repo nehmen (z.B. ins private `m141-auftrag`)? Sie steht auch in der Git-Geschichte
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Browser-Test (`e2e_browser.py`, Playwright) läuft im CI als Job «browser»
+- [x] Lösung in `tests/` aus Lernenden-Archiv und Release-ZIPs ausgeschlossen (`export-ignore`, Test `test_lernende.py`)
 - [x] Dependabot-PRs #9–#13 als Version 2.4.4 übernommen
 - [x] Dependabot-PRs #2–#8 als Version 2.4.1 übernommen; künftige PRs auf develop
 - [x] Version 2.4: nur gepflegte Python-Versionen (3.11 bis neueste), CI und Installer mit neuestem Python

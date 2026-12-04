@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 10:08 CET
+
+**Prompt:** «was sind offene aufgaben»
+
+**Zusammenfassung:** Offene Punkte aus `CHECKLISTE.md` aufgelistet (8 offen), nichts geändert.
+
 ## 2026-12-02 20:57 CET
 
 **Prompt:** «für heute reich ende»

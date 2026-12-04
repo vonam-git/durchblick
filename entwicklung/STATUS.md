@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 10:42 CET
+
+**Prompt:** «m141-auftrag pushen»
+
+**Zusammenfassung:** Commit `921113f` (Musterlösung in `lehrperson/loesung/`) im privaten Repo `m141-auftrag` auf `main` gepusht.
+
 ## 2026-12-04 10:23 CET
 
 **Prompt:** «lösung ins private repo verschieben»

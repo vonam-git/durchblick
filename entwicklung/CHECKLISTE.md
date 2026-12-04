@@ -9,11 +9,14 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [ ] Entscheiden: Git-Geschichte bereinigen? Die Lösung steht in alten Commits und Tags bis v2.4.5 (öffentlich)
+- [ ] GitHub-Support: alte Commits hinter PR #1–#13 entfernen lassen (Lösung per Commit-Nummer noch abrufbar, z.B. `b76777a`)
+- [ ] Andere Klone von Durchblick (z.B. zweiter Rechner) neu klonen, Geschichte wurde umgeschrieben
+- [ ] Sicherung `~/durchblick-sicherung-vor-bereinigung-2026-12-04.git` löschen, wenn alles passt (enthält die Lösung)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Git-Geschichte bereinigt (filter-repo, Force-Push Branches und Tags, 2026-12-04)
 - [x] Musterlösung ins private `m141-auftrag` (`lehrperson/loesung/`) verschoben, Tests mit neutralem Schema (2.4.6)
 - [x] Browser-Test (`e2e_browser.py`, Playwright) läuft im CI als Job «browser»
 - [x] Lösung in `tests/` aus Lernenden-Archiv und Release-ZIPs ausgeschlossen (`export-ignore`, Test `test_lernende.py`)

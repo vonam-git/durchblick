@@ -4,6 +4,20 @@ Diese Anleitung richtet einen Rechner so ein, dass du mit Claude Code an Durchbl
 weiterarbeiten kannst. Windows steht im Vordergrund, macOS ist jeweils angegeben.
 Zeitbedarf: etwa 20 Minuten.
 
+## Achtung: Geschichte am 2026-12-04 umgeschrieben
+
+Die Git-Geschichte wurde bereinigt (Musterlösung entfernt), `main`, `develop` und alle Tags haben neue
+Commit-Nummern. Ein Klon von **vor dem 2026-12-04** darf nicht mehr mit `git pull` aktualisiert werden.
+Eigene, noch nicht gepushte Änderungen zuerst sichern, dann den alten Ordner löschen und neu klonen:
+
+```bash
+git -C durchblick status          # nichts Ungesichertes mehr?
+rm -rf durchblick                 # Windows: Ordner im Explorer löschen
+git clone https://github.com/vonam-git/durchblick.git && cd durchblick && git checkout develop
+```
+
+Erkennen lässt sich ein alter Klon so: `git log --oneline -1 v2.4.4` zeigt `b76777a` (alt) statt `772c7e6` (neu).
+
 ## Kurzfassung für Ubuntu 24.04
 
 Auf einem frischen Ubuntu 24.04 ausprobiert (Python 3.12, Node.js 22): Prüfskript grün,

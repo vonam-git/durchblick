@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 11:08 CET
+
+**Prompt:** «mach den offenen punkt»
+
+**Zusammenfassung:** Ganzen Rechner nach Klonen von Durchblick durchsucht: nur `~/durchblick`, bereits auf der neuen
+Geschichte. Andere Rechner sind von hier nicht erreichbar, darum Abschnitt «Geschichte umgeschrieben» mit
+Neu-Klonen und Erkennungsmerkmal in `UEBERNAHME.md`. Checklisten-Punkt abgehakt.
+
 ## 2026-12-04 11:05 CET
 
 **Prompt:** «sicherung löschen»

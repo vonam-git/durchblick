@@ -6,6 +6,43 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 11:08 CET
+
+**Prompt:** «mach den offenen punkt»
+
+**Zusammenfassung:** Ganzen Rechner nach Klonen von Durchblick durchsucht: nur `~/durchblick`, bereits auf der neuen
+Geschichte. Andere Rechner sind von hier nicht erreichbar, darum Abschnitt «Geschichte umgeschrieben» mit
+Neu-Klonen und Erkennungsmerkmal in `UEBERNAHME.md`. Checklisten-Punkt abgehakt.
+
+## 2026-12-04 11:05 CET
+
+**Prompt:** «sicherung löschen»
+
+**Zusammenfassung:** `~/durchblick-sicherung-vor-bereinigung-2026-12-04.git` und die Arbeitskopie im Scratchpad gelöscht. Die Lösung liegt weiter in `~/m141-auftrag/lehrperson/loesung/`.
+
+## 2026-12-04 11:04 CET
+
+**Prompt:** «ich werde beim suport das nicht löschen lassen, das passt so»
+
+**Zusammenfassung:** Entscheid festgehalten: kein Antrag beim GitHub-Support, die alten Commits hinter den PRs bleiben. Punkt in der Checkliste als entschieden abgelegt.
+
+## 2026-12-04 10:46 CET
+
+**Prompt:** «git geshcichte säubern»
+
+**Zusammenfassung:** Git-Geschichte mit `git filter-repo` umgeschrieben: `tests/fixtures/schema_sqlite.sql` aus allen
+Commits entfernt, in allen alten Fassungen von `tests/test_dbms_echt.py` die Schlüssel von Usr/Grp/Type/Data/Meta
+gestrichen. Aktueller Stand von `main` und `develop` unverändert (gleiche Bäume). Force-Push von `main`, `develop`
+und allen Tags v2.0–v2.4.6, Releases bleiben. Sicherung vorher: `~/durchblick-sicherung-vor-bereinigung-2026-12-04.git`.
+CI grün. Grenze: Die 13 alten PRs (`refs/pull/*`) halten die alten Commits auf GitHub fest, per Commit-Nummer
+noch abrufbar; entfernen kann das nur der GitHub-Support. Andere Klone müssen neu geklont werden.
+
+## 2026-12-04 10:42 CET
+
+**Prompt:** «m141-auftrag pushen»
+
+**Zusammenfassung:** Commit `921113f` (Musterlösung in `lehrperson/loesung/`) im privaten Repo `m141-auftrag` auf `main` gepusht.
+
 ## 2026-12-04 10:23 CET
 
 **Prompt:** «lösung ins private repo verschieben»

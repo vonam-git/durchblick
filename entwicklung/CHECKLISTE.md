@@ -9,11 +9,14 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [ ] Entscheiden: Git-Geschichte bereinigen? Die Lösung steht in alten Commits und Tags bis v2.4.5 (öffentlich)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Andere Klone: auf diesem Rechner keine weiteren; Anleitung zum Neu-Klonen in `UEBERNAHME.md` (2026-12-04)
+- [x] Sicherung vor der Bereinigung gelöscht (2026-12-04)
+- [x] Entschieden 2026-12-04: alte Commits hinter PR #1–#13 bleiben auf GitHub (kein Support-Antrag)
+- [x] Git-Geschichte bereinigt (filter-repo, Force-Push Branches und Tags, 2026-12-04)
 - [x] Musterlösung ins private `m141-auftrag` (`lehrperson/loesung/`) verschoben, Tests mit neutralem Schema (2.4.6)
 - [x] Browser-Test (`e2e_browser.py`, Playwright) läuft im CI als Job «browser»
 - [x] Lösung in `tests/` aus Lernenden-Archiv und Release-ZIPs ausgeschlossen (`export-ignore`, Test `test_lernende.py`)

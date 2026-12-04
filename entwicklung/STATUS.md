@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 11:05 CET
+
+**Prompt:** «sicherung löschen»
+
+**Zusammenfassung:** `~/durchblick-sicherung-vor-bereinigung-2026-12-04.git` und die Arbeitskopie im Scratchpad gelöscht. Die Lösung liegt weiter in `~/m141-auftrag/lehrperson/loesung/`.
+
 ## 2026-12-04 11:04 CET
 
 **Prompt:** «ich werde beim suport das nicht löschen lassen, das passt so»

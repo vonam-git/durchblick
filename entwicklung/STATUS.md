@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 18:44 CET
+
+**Prompt:** «für heute ok»
+
+**Zusammenfassung:** Sitzung beendet. Protokolleintrag geschrieben, alte Commit-Nummern im Protokoll nach dem
+Umschreiben der Geschichte soweit möglich nachgeführt. Stand: `main` auf 2.4.6 (Release `v2.4.6`), `develop` mit
+Status-Commits darüber, m141-auftrag gepusht. Offene Punkte unverändert in `CHECKLISTE.md`.
+
 ## 2026-12-04 16:01 CET
 
 **Prompt:** «jetzt würde ich gerne eine anleitung haben als lp, was muss ich machen, um den kurs vorzubereiten»
@@ -203,5 +211,5 @@ für Lernende kommt. `STATUS.md` und `CHECKLISTE.md` angelegt, offene Punkte aus
 
 **Prompt:** «was ist der aktuelle stand»
 
-**Zusammenfassung:** Stand berichtet: Version 2.2 veröffentlicht, `develop` = `main` = `4e3d7ea`, CI grün gegen
+**Zusammenfassung:** Stand berichtet: Version 2.2 veröffentlicht, `develop` = `main` = `f496f1b`, CI grün gegen
 7 DBMS. Offene Punkte aufgelistet. Vorschlag, die Status-Dateien in `entwicklung/` statt `docs/` zu führen.

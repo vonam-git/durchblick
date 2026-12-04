@@ -7,6 +7,10 @@ Neueste Einträge stehen **unten**. Zeiten in Schweizer Zeit (Europe/Zurich).
 Neuen Eintrag anhängen: in Claude Code `/protokoll` eingeben oder die Vorlage
 am Ende dieser Datei von Hand kopieren.
 
+> **Commit-Nummern vor dem 2026-12-04:** Die Git-Geschichte wurde am 2026-12-04 umgeschrieben (Musterlösung
+> entfernt). Nummern, die sich zuordnen liessen, sind nachgeführt. Ältere Nummern ohne Treffer findest du über
+> den Titel: `git log --all --oneline | grep "<Titel>"`. Nummern aus `m141-auftrag` und DataGrappler gelten weiter.
+
 Dieser Ordner (`entwicklung/`) ist nur für Lehrpersonen und die Weiterentwicklung
 gedacht. Er gehört nicht in die Version für Lernende (siehe `docs/LEHRPERSONEN.md`).
 
@@ -57,7 +61,7 @@ Sitzung: https://claude.ai/code/session_013S26doiEc3g64ozNS8v2bd
 - **Doku:** README, ANLEITUNG, EIGENES-DESIGN, HILFE, DATENSCHUTZ, LEHRPERSONEN,
   SECURITY, CHANGELOG.
 
-**Commits:** `f162a19`, `136a75e`, `c565071`, `129e692`, `bc85c82`, `a3cd5cb` (Version 2.1)
+**Commits:** `f162a19`, `136a75e`, `c565071`, `129e692`, `8a23adb`, `f56428a` (Version 2.1)
 
 ## 2026-11-10 (nach 14:19) · Anweisung für den Game-Daten-Sammler «gamegrab» (Chat)
 
@@ -197,8 +201,8 @@ und den Auftrag im Repo `m141-auftrag` pushen (beides freigegeben).
 - `main` per Fast-Forward nachgezogen (PR #1 «Develop» damit erledigt), Release `v2.2` durch die CI.
 - `m141-auftrag`: `260d358` Auftrag auf Durchblick 2.2 gepusht.
 
-**Commits:** `23e9eed` Version 2.2: SQL Server, Oracle und Firebird direkt ·
-`e16c9b7` CI: Runner fest auf Ubuntu 24.04 · `534c5c1` Firebird-Treiber auf Python 3.9 festlegen
+**Commits:** `78a5afe` Version 2.2: SQL Server, Oracle und Firebird direkt ·
+`c9f72bc` CI: Runner fest auf Ubuntu 24.04 · `3253ca7` Firebird-Treiber auf Python 3.9 festlegen
 
 ---
 
@@ -216,8 +220,8 @@ in m141-auftrag korrigieren und Varianten mit deutschem, spanischem, englischem 
 - Durchblick braucht keine neuen Kundendaten: Kunden sind Varianten in m141-auftrag, alle mit Modell «dateiarchiv».
   Dort vier Fussball-Varianten ergänzt. Kein Code in Durchblick geändert.
 
-**Commits:** `580487b` Status-Protokoll und Checkliste in entwicklung/ · `0edfba0` Status: Push und DataGrappler ·
-`9e0f148` Checkliste: gamegrab erledigt … · `26e4de1` Status: Frage zu Kundendaten · dieser Protokoll-Commit;
+**Commits:** `f9c95a6` Status-Protokoll und Checkliste in entwicklung/ · `7253c60` Status: Push und DataGrappler ·
+`9e0f148` Checkliste: gamegrab erledigt … · `73e98da` Status: Frage zu Kundendaten · dieser Protokoll-Commit;
 DataGrappler `081a7fe`, m141-auftrag `494a750`
 
 ---
@@ -258,7 +262,32 @@ DataGrappler; Fussball-Varianten und Fortnite-Variante einmal ganz durchspielen.
 - 2.4.4: Dependabot-PRs #9–#13 gesammelt übernommen (pyyaml, pyodbc, oracledb, httpx, bandit).
 - 2.4.3: Fortnite-Variante durchgespielt; Dateinamen ohne «_» vor der Endung, DataGrappler überspringt «null»-Einträge.
 
-**Commits:** `802e6ec` Version 2.4 · `9fbc06d` Version 2.4.1 · `db62765` Version 2.4.2 · `ee48f5a` Version 2.4.3 · Version 2.4.4 (Dependabot #9–#13, dieser Stand)
+**Commits:** `5907853` Version 2.4 · `3ad0a05` Version 2.4.1 · `8cdc931` Version 2.4.2 · `d587120` Version 2.4.3 · Version 2.4.4 (Dependabot #9–#13, dieser Stand)
+
+---
+
+## 2026-12-04 18:43 · Lösung aus dem öffentlichen Repo, Browser-Test im CI, Anleitung Kursvorbereitung (2.4.5 – 2.4.6)
+
+**Anfragen:** Offene Aufgaben auflisten; Punkt 2 (Playwright im CI) und Punkt 5 (Lösung vor dem Verteilen
+entfernen) erledigen; Musterlösung ins private Repo verschieben; Git-Geschichte säubern; Sicherung löschen;
+andere Klone; Anleitung für die Lehrperson zur Kursvorbereitung.
+
+**Ergebnis**
+
+- 2.4.5: CI-Job «browser» führt `tests/e2e_browser.py` mit Playwright/Chromium aus (Screenshots als Artefakt).
+  `tests/`, `entwicklung/`, `scripts/`, `.github/`, `CLAUDE.md` als `export-ignore`: nicht in `git archive` und Release-ZIPs.
+- 2.4.6: Musterlösung (Schemas aller DBMS mit Schlüsseln, Import) nach `m141-auftrag/lehrperson/loesung/`.
+  Durchblick testet mit neutralem Schema ohne Schlüssel (ausser Tag/DataTag), `tests/test_lernende.py` wacht darüber.
+- Git-Geschichte mit `git filter-repo` bereinigt, Force-Push von `main`, `develop` und allen Tags v2.0–v2.4.6
+  (Releases bleiben). Alte Commits hinter PR #1–#13 bleiben per Nummer abrufbar; Entscheid: kein Support-Antrag.
+  Sicherung danach gelöscht. Auf diesem Rechner kein weiterer Klon; Hinweis zum Neu-Klonen in `UEBERNAHME.md`.
+- m141-auftrag: `VORBEREITUNG.md` (8 Schritte bis zum Kursstart, Kurz-Checkliste), Durchblick-Version 2.4.6,
+  Lehrpersonen-Baustein nachgeführt; gepusht (`921113f`, `eb9bd18`).
+- Alte Commit-Nummern in diesem Protokoll soweit möglich nachgeführt (Hinweis oben).
+
+**Commits:** `a5a9c23` Version 2.4.5: Browser-Test im CI, Lösung nicht im Archiv · `37a7eed` Version 2.4.6:
+Musterlösung aus dem öffentlichen Repo entfernt · `4c41ce4` Übernahme: Hinweis auf umgeschriebene Geschichte ·
+dazu Status-Commits (`347d378` bis `2706229`)
 
 ---
 

@@ -9,11 +9,12 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [ ] Entscheiden: Musterlösung ganz aus dem öffentlichen Repo nehmen (z.B. ins private `m141-auftrag`)? Sie steht auch in der Git-Geschichte
+- [ ] Entscheiden: Git-Geschichte bereinigen? Die Lösung steht in alten Commits und Tags bis v2.4.5 (öffentlich)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Musterlösung ins private `m141-auftrag` (`lehrperson/loesung/`) verschoben, Tests mit neutralem Schema (2.4.6)
 - [x] Browser-Test (`e2e_browser.py`, Playwright) läuft im CI als Job «browser»
 - [x] Lösung in `tests/` aus Lernenden-Archiv und Release-ZIPs ausgeschlossen (`export-ignore`, Test `test_lernende.py`)
 - [x] Dependabot-PRs #9–#13 als Version 2.4.4 übernommen

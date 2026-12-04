@@ -1,5 +1,12 @@
 # Änderungen
 
+## 2.4.6 – Keine Musterlösung mehr im Repository
+
+- Die Musterlösung (Schema mit Schlüsseln und Fremdschlüsseln, Import) ist aus dem öffentlichen Repository entfernt.
+- Die Tests arbeiten mit einem neutralen Testschema (`tests/fixtures/testschema_sqlite.sql`) ohne Schlüssel;
+  Doppelte filtert der Test selbst. Gleiches gilt für die Tests gegen echte Datenbanken.
+- `tests/test_lernende.py` prüft zusätzlich, dass kein Testschema Schlüssel enthält.
+
 ## 2.4.5 – Browser-Test im CI, Lösung nicht im Archiv
 
 - Der Browser-Test `tests/e2e_browser.py` (Werkstatt 1–3, Import, Galerie, Aufträge) läuft jetzt bei jedem Push

@@ -36,19 +36,17 @@ Lernende können Ihr bisheriges Rohdaten-ZIP in Werkstatt 1 unter «bestehendes 
 
 ## Version für Lernende verteilen
 
-Der Ordner `tests/` enthält in `tests/fixtures/schema_sqlite.sql` und `tests/helpers.py` eine **mögliche Lösung** für Schema und Import (SQLite).
+Durchblick enthält **keine Musterlösung** für Schema und Import. Die automatischen Tests in `tests/` arbeiten
+mit einem neutralen Testschema ohne Datentypen, Schlüssel und Fremdschlüssel (nur die Tabellen und Spalten,
+die die Standard-Konfiguration ohnehin abfragt).
 
-- **Installer:** enthält `tests/` nicht. Lernende, die den Installer bekommen, sehen die Lösung nicht.
+- **Installer:** enthält `tests/` nicht.
 - **Quellcode als ZIP:** `tests/`, `entwicklung/`, `scripts/`, `.github/` und `CLAUDE.md` sind in `.gitattributes`
-  als `export-ignore` markiert. Sie fehlen darum in den Quellcode-ZIPs der Releases und in diesem Archiv:
+  als `export-ignore` markiert. Sie fehlen in den Quellcode-ZIPs der Releases und in diesem Archiv:
 
   ```bash
   git archive --format=zip -o durchblick_lernende.zip main
   ```
-
-  Der Test `tests/test_lernende.py` prüft, dass das so bleibt.
-- **Achtung:** Das Repository auf GitHub ist öffentlich. Wer es dort direkt anschaut, findet `tests/` trotzdem.
-  Gib Lernenden darum den Installer oder das ZIP, nicht den Link zum Repository.
 
 ## Installation auf Schulgeräten
 
@@ -58,7 +56,7 @@ Der Windows-Installer wird bei jedem Push auf `main` automatisch von GitHub Acti
 - Daten der Lernenden in `Dokumente\Durchblick` (Config, `theme/`, `docs/`). Bleiben bei Update und Deinstallation erhalten.
 - Stille Verteilung durch die Schul-IT:
   ```
-  Durchblick-Setup-2.4.5.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
+  Durchblick-Setup-2.4.6.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
   ```
   Für alle Benutzer (mit Admin-Rechten): `/ALLUSERS` statt `/CURRENTUSER`.
 - Der Installer ist nicht code-signiert. SmartScreen warnt darum beim ersten Mal. Wer das vermeiden will, signiert die EXE mit einem Zertifikat der Schule (`signtool`) oder lässt sie von der Schul-IT freigeben.

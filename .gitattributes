@@ -19,7 +19,7 @@
 *.iss     text eol=crlf
 
 # Version für Lernende: Diese Pfade fehlen in jedem «git archive» und in den
-# Quellcode-ZIPs der GitHub-Releases. tests/ enthält die Musterlösung.
+# Quellcode-ZIPs der GitHub-Releases (Lernende brauchen sie nicht).
 /tests                 export-ignore
 /entwicklung           export-ignore
 /scripts               export-ignore

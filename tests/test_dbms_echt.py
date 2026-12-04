@@ -9,9 +9,9 @@ Oracle, Firebird). Läuft nur, wenn Verbindungsangaben in der Umgebung stehen, z
  In GitHub Actions setzt der Job «datenbanken» in
 .github/workflows/pruefen.yml alle Variablen und startet die Server als Container.
 
-Pro DBMS wird ein kleines Testschema angelegt, mit Beispieldaten gefüllt und dann die
-ganze Weboberfläche über die API geprüft, mit Queries im Dialekt des DBMS. Diese Queries
-entsprechen den Beispielen in den Kommentaren von durchblick.conf.yml.
+Pro DBMS wird ein kleines Testschema angelegt (ohne Schlüssel, also keine Lösung), mit
+Beispieldaten gefüllt und dann die ganze Weboberfläche über die API geprüft, mit Queries
+im Dialekt des DBMS. Diese Queries entsprechen den Beispielen in den Kommentaren von durchblick.conf.yml.
 """
 
 import os
@@ -217,28 +217,15 @@ def _befuellen(key: str, conn_drv):
     for stmt in d["ddl"]:
         db.run_query(stmt, conn_drv=conn_drv)
     import csv
-    import io
     csv.field_size_limit(10_000_000)  # grosser Inhalt sprengt die Standardgrenze
-    gesehen = {"usr": set(), "grp": set(), "type": set(), "data": set()}
-    for row in csv.DictReader(io.StringIO(helpers.make_csv(_dateien()))):
-        uid, gid = int(row["uid"]), int(row["gid"])
-        if uid not in gesehen["usr"]:
-            db.run_query("insert into Usr values (?, ?)", [uid, row["user"]], conn_drv)
-            gesehen["usr"].add(uid)
-        if gid not in gesehen["grp"]:
-            db.run_query("insert into Grp values (?, ?)", [gid, row["group"]], conn_drv)
-            gesehen["grp"].add(gid)
-        if row["type"] not in gesehen["type"]:
-            db.run_query("insert into Type (name) values (?)", [row["type"]], conn_drv)
-            gesehen["type"].add(row["type"])
-        if row["hash"] not in gesehen["data"]:
-            db.run_query(f"insert into Data (digest, {d['S']}, type, content) values (?, ?, ?, ?)",
-                         [row["hash"], int(row["size"]), row["type"], row["encoded_data"]], conn_drv)
-            gesehen["data"].add(row["hash"])
-        db.run_query(f"insert into Meta (path, digest, {d['S']}, type, perm, usr, grp, {d['T']}, compression) "
-                     "values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                     [row["path"], row["hash"], int(row["size"]), row["type"], row["mode"], uid, gid,
-                      int(row["time"]), float(row["compression_ratio"])], conn_drv)
+    spalten = {"Data": f"digest, {d['S']}, type, content",
+               "Meta": f"path, digest, {d['S']}, type, perm, usr, grp, {d['T']}, compression"}
+
+    def einfuegen(tabelle, werte):
+        liste = f" ({spalten[tabelle]})" if tabelle in spalten else ""
+        db.run_query(f"insert into {tabelle}{liste} values ({', '.join('?' * len(werte))})", werte, conn_drv)
+
+    helpers.tabellen_fuellen(helpers.make_csv(_dateien()), einfuegen)
 
 
 @pytest.fixture(params=AKTIV)

@@ -52,19 +52,32 @@ def sample_files():
     ]
 
 
+def tabellen_fuellen(csv_text: str, einfuegen):
+    """CSV in die Tabellen des Testschemas schreiben. Doppelte (gleiche uid, gid, type, hash)
+    filtert Python, das Testschema hat absichtlich keine Schlüssel.
+    einfuegen(tabelle, werte) schreibt eine Zeile."""
+    gesehen = {"Usr": set(), "Grp": set(), "Type": set(), "Data": set()}
+
+    def einmal(tabelle, schluessel, werte):
+        if schluessel not in gesehen[tabelle]:
+            gesehen[tabelle].add(schluessel)
+            einfuegen(tabelle, werte)
+
+    for row in csv.DictReader(io.StringIO(csv_text.lstrip("\ufeff"))):
+        uid, gid = int(row["uid"]), int(row["gid"])
+        einmal("Usr", uid, [uid, row["user"]])
+        einmal("Grp", gid, [gid, row["group"]])
+        einmal("Type", row["type"], [row["type"]])
+        einmal("Data", row["hash"], [row["hash"], int(row["size"]), row["type"], row["encoded_data"]])
+        einfuegen("Meta", [row["path"], row["hash"], int(row["size"]), row["type"], row["mode"], uid, gid,
+                           int(row["time"]), float(row["compression_ratio"])])
+
+
 def import_csv(csv_text: str, db_path: Path):
     con = sqlite3.connect(db_path)
-    con.executescript((FIXTURES / "schema_sqlite.sql").read_text(encoding="utf-8"))
-    for row in csv.DictReader(io.StringIO(csv_text.lstrip("﻿"))):
-        con.execute("insert or ignore into Usr values (?, ?)", (int(row["uid"]), row["user"]))
-        con.execute("insert or ignore into Grp values (?, ?)", (int(row["gid"]), row["group"]))
-        con.execute("insert or ignore into Type values (?)", (row["type"],))
-        con.execute("insert or ignore into Data values (?, ?, ?, ?)",
-                    (row["hash"], int(row["size"]), row["type"], row["encoded_data"]))
-        con.execute("insert into Meta values (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (row["path"], row["hash"], int(row["size"]), row["type"], row["mode"],
-                     int(row["uid"]), int(row["gid"]), int(row["time"]),
-                     float(row["compression_ratio"])))
+    con.executescript((FIXTURES / "testschema_sqlite.sql").read_text(encoding="utf-8"))
+    tabellen_fuellen(csv_text, lambda tab, werte: con.execute(
+        f"insert into {tab} values ({', '.join('?' * len(werte))})", werte))
     con.commit()
     con.close()
 

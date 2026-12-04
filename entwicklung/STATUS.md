@@ -6,6 +6,16 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 10:23 CET
+
+**Prompt:** «lösung ins private repo verschieben»
+
+**Zusammenfassung:** Version 2.4.6. Musterlösung (SQLite-Schema mit Schlüsseln/Fremdschlüsseln, Schemas für
+MariaDB/MySQL, PostgreSQL, SQL Server, Oracle, Firebird, Import-Code) nach `~/m141-auftrag/lehrperson/loesung/`
+kopiert. In Durchblick: `schema_sqlite.sql` gelöscht, neutrales `testschema_sqlite.sql` ohne Schlüssel,
+Doppelte filtert `helpers.tabellen_fuellen`, DBMS-Testschemas ohne Schlüssel (ausser Tag/DataTag).
+Neuer Test prüft das. pytest, E2E und `pruefen.sh` grün. Offen: alte Commits/Tags enthalten die Lösung noch.
+
 ## 2026-12-04 10:13 CET
 
 **Prompt:** «pppppppppppppppppunkt 2 und 5 bitte machen»

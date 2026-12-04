@@ -39,7 +39,7 @@ in `entwicklung/STATUS.md` festhalten (neueste oben); nicht in `docs/`, das geht
 | `web/` | Oberfläche: `index.html`, `css/app.css`, `themes/`, `js/` (app, auftraege, generator, checker, compressor, zipwriter) |
 | `theme/eigenes.css` | Vorlage für das eigene Design der Lernenden |
 | `docs/` | Doku für Lernende; wird in den Installer gepackt und in den Datenordner kopiert |
-| `tests/` | pytest, Node-ZIP-Test, E2E (Playwright), `test_dbms_echt.py` gegen echte DBMS (CI-Container); enthält **Lösung** (`fixtures/schema_sqlite.sql`) |
+| `tests/` | pytest, Node-ZIP-Test, E2E (Playwright), `test_dbms_echt.py` gegen echte DBMS (CI-Container); neutrales Testschema `fixtures/testschema_sqlite.sql`, **keine** Lösung |
 | `installer/` | PyInstaller-Spec, Inno-Setup-Skript, Icon |
 | `.github/workflows/` | `pruefen.yml` (Tests), `installer.yml` (Windows-Installer, Release bei Push auf `main`) |
 | `entwicklung/` | Arbeitsprotokoll, nur für die Weiterentwicklung |
@@ -78,8 +78,10 @@ Vor jedem Commit muss `bash scripts/pruefen.sh` grün sein.
   Sicherheits-Header, Eingabelimits und Pfadschutz beibehalten. Neue Endpunkte brauchen
   Tests in `tests/test_web.py`. bandit-Meldungen nicht nur mit `# nosec` stummschalten,
   sondern begründen.
-- **Lösung schützen:** `tests/` enthält eine Musterlösung. Lösungen nie in `docs/`,
-  `web/` oder in die Standard-Konfiguration schreiben.
+- **Lösung schützen:** Das Repo ist öffentlich. Die Musterlösung (Schema mit Schlüsseln, Import) liegt seit 2.4.6
+  im privaten Repo `~/m141-auftrag`, Ordner `lehrperson/loesung/`. Testschemas in `tests/` bleiben ohne
+  Schlüssel und Fremdschlüssel (ausser Tag/DataTag, `tests/test_lernende.py` prüft das).
+  Lösungen nie in `tests/`, `docs/`, `web/` oder in die Standard-Konfiguration schreiben.
 - **Spieldaten:** Der Game-Daten-Sammler «gamegrab» gehört in ein **eigenes Repository**.
   In Durchblick kommt weder Code, der fremde Spieleinhalte herunterlädt, noch Material
   von Spielefirmen. Die Anweisung dazu ist im Claude-Dokument

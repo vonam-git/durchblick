@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 11:04 CET
+
+**Prompt:** «ich werde beim suport das nicht löschen lassen, das passt so»
+
+**Zusammenfassung:** Entscheid festgehalten: kein Antrag beim GitHub-Support, die alten Commits hinter den PRs bleiben. Punkt in der Checkliste als entschieden abgelegt.
+
 ## 2026-12-04 10:46 CET
 
 **Prompt:** «git geshcichte säubern»

@@ -9,13 +9,13 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
 - [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
-- [ ] GitHub-Support: alte Commits hinter PR #1–#13 entfernen lassen (Lösung per Commit-Nummer noch abrufbar, z.B. `b76777a`)
 - [ ] Andere Klone von Durchblick (z.B. zweiter Rechner) neu klonen, Geschichte wurde umgeschrieben
 - [ ] Sicherung `~/durchblick-sicherung-vor-bereinigung-2026-12-04.git` löschen, wenn alles passt (enthält die Lösung)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Entschieden 2026-12-04: alte Commits hinter PR #1–#13 bleiben auf GitHub (kein Support-Antrag)
 - [x] Git-Geschichte bereinigt (filter-repo, Force-Push Branches und Tags, 2026-12-04)
 - [x] Musterlösung ins private `m141-auftrag` (`lehrperson/loesung/`) verschoben, Tests mit neutralem Schema (2.4.6)
 - [x] Browser-Test (`e2e_browser.py`, Playwright) läuft im CI als Job «browser»

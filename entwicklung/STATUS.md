@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-04 16:01 CET
+
+**Prompt:** «jetzt würde ich gerne eine anleitung haben als lp, was muss ich machen, um den kurs vorzubereiten»
+
+**Zusammenfassung:** Anleitung für die Lehrperson im privaten Repo `m141-auftrag` als `VORBEREITUNG.md` geschrieben
+(nicht in Durchblick, weil öffentlich und `docs/` an Lernende geht). Dort auch Durchblick-Version und
+Archiv-Befehl im Lehrpersonen-Baustein nachgeführt.
+
 ## 2026-12-04 11:08 CET
 
 **Prompt:** «mach den offenen punkt»

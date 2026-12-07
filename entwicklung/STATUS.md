@@ -6,6 +6,17 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 22:21 CET
+
+**Prompt:** «irgendwie soll Arbeitsjournal eingebunden werden, prüfe ob https://github.com/vonam-git/Deep-Check.git eine möglichkeit wär, das arbeitsjournal dort zu führen […] passt das in deep-check oder soll dass irgendwie anders eingebaut werden, der Theorietest kann auch direkt hier drin sein, vielleicht auch reflexionsfragen zu den arbeitspaketen»
+
+**Zusammenfassung:** Deep-Check (2.9.10) und `m141-auftrag` (LB2 Arbeitsjournal, LB5 Theorieprüfung) geprüft.
+Empfehlung: Arbeitsjournal, Reflexionsfragen, Projektplan mit Meilensteinen und Theorietest gehören in Deep-Check
+(Werkstatt mit Nachweisen `text`/`reflexion`, Mindestwörter, Stichworte, Ähnlichkeitshinweis, PDF pro Nummer, SEB-Prüfungen
+schon vorhanden; M141 in `lib/module.js` eingetragen). Neu nötig dort: Wiki `wiki/m141`, Soll-/Ist-Datum pro Posten,
+Journal-Einträge mit Zeitstempel, Übersicht Nummer × Meilenstein. Keine automatische KI-Erkennung als Urteil, nur Hinweise.
+Durchblick bleibt unverändert (lokal, ohne Konten).
+
 ## 2026-12-07 17:02 CET
 
 **Prompt:** «für heute ok»

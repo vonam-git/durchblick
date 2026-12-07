@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 12:36 CET
+
+**Prompt:** «bitte deutsch»
+
+**Zusammenfassung:** Antwort zum Stand (CI wieder grün, offene Punkte) auf Deutsch wiederholt.
+
 ## 2026-12-07 12:28 CET
 
 **Prompt:** «wie gehet es weiter»

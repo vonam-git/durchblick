@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 13:00 CET
+
+**Prompt:** «was ist offen»
+
+**Zusammenfassung:** Offene Punkte aus `CHECKLISTE.md` aufgelistet, dazu der fehlende Protokolleintrag der Sitzung.
+
 ## 2026-12-07 12:43 CET
 
 **Prompt:** «mach bitte testliste für windows umgebung, punkt 2 gerne mit minecraft und dann punkt 5 wechseln auf httpx2»

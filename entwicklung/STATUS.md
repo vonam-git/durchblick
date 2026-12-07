@@ -6,6 +6,13 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 16:54 CET
+
+**Prompt:** «in protokoll schreiben und mir zeigen, wo ich auftrag und alles sehen kann wie ich testen muss, was ich den lernenden zeigen muss»
+
+**Zusammenfassung:** Protokolleintrag in `PROTOKOLL.md` (und in m141-auftrag). Minecraft-Auftrag INP2XD als PDF gebaut.
+Übersicht im Chat: wo Auftrag, Lehrpersonen-Dokument, Testlisten und Material für die Lernenden liegen.
+
 ## 2026-12-07 14:23 CET
 
 **Prompt:** «ja, pixelated für kleine bilder machen»

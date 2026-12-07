@@ -291,6 +291,33 @@ dazu Status-Commits (`347d378` bis `2706229`)
 
 ---
 
+## 2026-12-07 16:54 · CI repariert, Minecraft, httpx2, Testliste Windows, kantige Bilder (2.5.0 – 2.5.1)
+
+**Anfragen:** Wie es weitergeht (auf Deutsch); Testliste für Windows; Kundenauftrag Minecraft; Wechsel auf `httpx2`;
+offene Punkte; m141-auftrag mit Minecraft nachführen und durchspielen; kleine Bilder kantig darstellen; Protokoll
+und Übersicht, wo Auftrag, Tests und Material für die Lernenden liegen.
+
+**Ergebnis**
+
+- CI auf `develop` war seit 2026-12-04 rot: `opentelemetry-api` 1.46.0 mit FastAPI 0.165.1 (`TypeError` in
+  `get_logger`). Upstream behoben (0.165.2 / 1.46.1), Lauf neu gestartet, grün. Kein eigener Code betroffen.
+- 2.5.0: Kundenauftrag «Minecraft-Server – Weltenarchiv» (betreiber, bauteam, spieler, besucher ★) mit Node- und
+  Browser-Test; `httpx2` statt `httpx` (keine Starlette-Warnung); `entwicklung/TESTLISTE-WINDOWS.md` zum Abhaken.
+  Merge-Commit von PR #14 nach `develop` geholt, damit `main` wieder per Fast-Forward folgt.
+- 2.5.1: Bilder bis 128 px in Galerie und Dialog mit `image-rendering: pixelated` (Klasse `pixelig`, per JS
+  wegen CSP), im Dialog 256 px breit.
+- m141-auftrag: Variante `minecraft` (Blockwerk Sursee, nur eigenes Material, keine Spieldateien), Beispielklasse
+  INP2XD, README und `VORBEREITUNG.md`; Testdaten-Skript `werkzeuge/minecraft_testdaten.py`, `durchspielen.py` mit
+  `minecraft`. Ganz durchgespielt: 0 Fehler, 0 Warnungen, Duplikate, versteckte Dateien, Autor, Galerie, Skins kantig.
+- Releases v2.5.0 und v2.5.1 durch die CI veröffentlicht.
+
+**Commits:** `e0345ed` Status: CI wieder grün · `7ccd852` Version 2.5.0 · `8185508` Merge origin/main ·
+`1260467` Version 2.5.1 · dazu Status-Commits (`9b5ff46`, `a4928a8`, `3873651`, `31cc2e7`).
+m141-auftrag: `409540c` Variante Minecraft · `cc9feb7` Minecraft durchgespielt · `918fb0e` Vorbereitung ·
+`0f1d0d5` Durchblick 2.5.1
+
+---
+
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):
 
 ## JJJJ-MM-TT HH:MM · Kurztitel

@@ -10,7 +10,7 @@ vm.runInContext(readFileSync(new URL('auftraege.js', root), 'utf8'), ctx, { file
 const run = code => vm.runInContext(code, ctx);
 
 const keys = run('Object.keys(AUFTRAEGE)');
-assert.ok(keys.includes('surseedata') && keys.length >= 3, 'mindestens drei Aufträge');
+assert.ok(keys.includes('surseedata') && keys.length >= 4, 'mindestens vier Aufträge');
 
 for (const k of keys) {
   const a = run(`AUFTRAEGE[${JSON.stringify(k)}]`);
@@ -56,6 +56,13 @@ assert.deepEqual(JSON.parse(run(`JSON.stringify(ownerForPath('/x/Files/gamer/spi
 assert.equal(run(`ownerForPath('/x/Files/träumer/a.png').user`), 'traeumer');
 assert.equal(run(`verstecktePfade('p/', '01012009').txt`), '/p/Files/gamer/wesnoth-1.14.7/data/01012009.txt');
 assert.equal(run(`verstecktePfade('p/', '01012009').html`), '/p/Files/admin/licenses/hidden/01012009.html');
+// Minecraft: Spielende und Bauteam teilen die Server-Gruppe, Backups privat
+run(`setzeAuftrag('minecraft')`);
+assert.deepEqual(JSON.parse(run(`JSON.stringify(ownerForPath('/x/Files/spieler/skins/a.png'))`)),
+  { user: 'spieler', uid: 4003, group: 'server_L', gid: 402, mode: '0o100770' });
+assert.equal(run(`ownerForPath('/x/Files/bauteam/plan.txt').group`), 'server_L');
+assert.equal(run(`verstecktePfade('p/', '01012009').html`), '/p/Files/betreiber/backups/hidden/01012009.html');
+assert.equal(run(`ownerForPath('/p/Files/betreiber/backups/hidden/01012009.html').mode`), '0o100700');
 // unbekannter Auftrag -> Standard; «constructor» o.ä. ist kein Benutzer
 assert.equal(run(`setzeAuftrag('gibtsnicht')`), 'surseedata');
 assert.equal(run(`ownerForPath('/x/constructor/a.txt') === DEFAULT_OWNER`), true);

@@ -26,6 +26,7 @@ Gruppen, uid/gid, Rechte und die Ablage der versteckten Geburtstagsdateien fest,
 | SurseeData AG – Dateiarchiv (Standard) | admin, traeumer ★, gamer, coder | bisheriger Auftrag, unverändert |
 | eSport-Verein – Medienarchiv | vorstand, coach, gamer, media ★ | Fortnite-Rohdaten (DataGrappler) |
 | Fussballverein – Saisonarchiv | praesident, kassier, mitglied, gast ★ | Fussball-Rohdaten (DataGrappler) |
+| Minecraft-Server – Weltenarchiv | betreiber, bauteam, spieler, besucher ★ | eigene Skins, Screenshots und Welten der Lernenden |
 
 Die Wahl wird im Browser gespeichert. Die Prüfung (Schritt 3) meldet, wenn eine CSV zu einem anderen Auftrag
 gehört. Neue Aufträge kommen in `web/js/auftraege.js` (der Test `tests/js/auftraege.test.mjs` prüft sie).
@@ -56,7 +57,7 @@ Der Windows-Installer wird bei jedem Push auf `main` automatisch von GitHub Acti
 - Daten der Lernenden in `Dokumente\Durchblick` (Config, `theme/`, `docs/`). Bleiben bei Update und Deinstallation erhalten.
 - Stille Verteilung durch die Schul-IT:
   ```
-  Durchblick-Setup-2.4.6.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
+  Durchblick-Setup-2.5.0.exe /VERYSILENT /SUPPRESSMSGBOXES /CURRENTUSER /NORESTART
   ```
   Für alle Benutzer (mit Admin-Rechten): `/ALLUSERS` statt `/CURRENTUSER`.
 - Der Installer ist nicht code-signiert. SmartScreen warnt darum beim ersten Mal. Wer das vermeiden will, signiert die EXE mit einem Zertifikat der Schule (`signtool`) oder lässt sie von der Schul-IT freigeben.

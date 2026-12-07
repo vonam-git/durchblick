@@ -4,15 +4,18 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Offen
 
-- [ ] Kundenaufträge: weitere Aufträge (z.B. Minecraft, Pokémon) bei Bedarf in `web/js/auftraege.js`
-- [ ] Control Panel auf echtem Windows und macOS testen (bisher nur Linux/Xvfb und Windows-CI)
+- [ ] Kundenaufträge: weitere Aufträge (z.B. Pokémon) bei Bedarf in `web/js/auftraege.js`
+- [ ] Control Panel auf echtem Windows testen: Liste in `TESTLISTE-WINDOWS.md` durchgehen
+- [ ] Control Panel auf echtem macOS testen (bisher nur Linux/Xvfb und Windows-CI)
 - [ ] DataGrappler: Valorant-Adapter umsetzen (bisher nur Gerüst)
-- [ ] Warnung im TestClient beobachten (Starlette empfiehlt `httpx2` statt `httpx`)
 - [ ] Db2: Anbindung prüfen (`ibm_db` ist gross, bis dahin über ODBC)
 - [ ] Auftrag liegt im privaten Repo `vonam-git/m141-auftrag`, nicht hier
 
 ## Erledigt
 
+- [x] Kundenauftrag «Minecraft-Server – Weltenarchiv» (2.5.0)
+- [x] TestClient auf `httpx2` umgestellt, keine Warnung mehr (2.5.0)
+- [x] Testliste für Windows geschrieben (`TESTLISTE-WINDOWS.md`, 2026-12-07)
 - [x] Andere Klone: auf diesem Rechner keine weiteren; Anleitung zum Neu-Klonen in `UEBERNAHME.md` (2026-12-04)
 - [x] Sicherung vor der Bereinigung gelöscht (2026-12-04)
 - [x] Entschieden 2026-12-04: alte Commits hinter PR #1–#13 bleiben auf GitHub (kein Support-Antrag)

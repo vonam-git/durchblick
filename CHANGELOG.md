@@ -1,5 +1,13 @@
 # Änderungen
 
+## 2.5.0 – Kundenauftrag «Minecraft-Server»
+
+- Neuer Kundenauftrag «Minecraft-Server – Weltenarchiv» in der Werkstatt: Benutzer `betreiber`, `bauteam`,
+  `spieler` und `besucher` ★ mit eigenen Gruppen, Rechten und versteckten Pfaden. Gedacht für eigene Skins,
+  Screenshots und Welten der Lernenden.
+- Tests: Node-Test für den neuen Auftrag, der Browser-Test prüft die Auswahl aller vier Aufträge.
+- Entwicklung: `httpx2` statt `httpx` für den TestClient (Empfehlung von Starlette, keine Warnung mehr).
+
 ## 2.4.6 – Keine Musterlösung mehr im Repository
 
 - Die Musterlösung (Schema mit Schlüsseln und Fremdschlüsseln, Import) ist aus dem öffentlichen Repository entfernt.

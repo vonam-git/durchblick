@@ -168,6 +168,8 @@ def main():
         assert any(r["path"].endswith("/Files/gamer/wesnoth-1.14.7/data/14032008.txt") for r in std)
         assert all(r["uid"] == "999" for r in std if "/Files/gamer/" in r["path"])
         page.goto(url + "#werkstatt:compress")
+        auswahl = page.eval_on_selector_all("#werkstattAuftrag option", "o => o.map(x => x.value)")
+        assert {"surseedata", "esport", "fussball", "minecraft"} <= set(auswahl), auswahl
         page.select_option("#werkstattAuftrag", "fussball")
         page.reload()
         page.goto(url + "#werkstatt:compress")

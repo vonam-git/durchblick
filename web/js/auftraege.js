@@ -54,6 +54,20 @@ const AUFTRAEGE = {
     standard: 'gast',
     projekt: 'mitglied',
     versteckt: { txt: 'mitglied/saisonarchiv/statistik', html: 'praesident/protokolle/hidden' }
+  },
+  minecraft: {
+    titel: 'Minecraft-Server – Weltenarchiv',
+    kunde: 'Community-Server einer Klasse oder eines Jugendtreffs (z.B. Blockwerk Sursee)',
+    beschreibung: 'Archiv eines Minecraft-Community-Servers: eigene Skins, Screenshots und Welten der Spielenden, Baupläne des Bauteams, Konfiguration und Backups des Betreibers.',
+    benutzer: [
+      { user: 'betreiber', uid: 4001, group: 'betrieb_L', gid: 401, mode: '0o100700', rolle: 'Serverbetrieb: Konfiguration, Whitelist, Backups (privat)' },
+      { user: 'bauteam',   uid: 4002, group: 'server_L',  gid: 402, mode: '0o100750', rolle: 'Bauteam: Baupläne und Schematics (Server-Gruppe darf lesen)' },
+      { user: 'spieler',   uid: 4003, group: 'server_L',  gid: 402, mode: '0o100770', rolle: 'Spielende: Skins, Screenshots, Welten (Server-Gruppe darf ändern)' },
+      { user: 'besucher',  uid: 4004, group: 'web_L',     gid: 403, mode: '0o100755', rolle: 'Website: öffentliche Bilder (alle dürfen lesen)' }
+    ],
+    standard: 'besucher',
+    projekt: 'spieler',
+    versteckt: { txt: 'spieler/welten/region', html: 'betreiber/backups/hidden' }
   }
 };
 

@@ -6,6 +6,16 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 12:43 CET
+
+**Prompt:** «mach bitte testliste für windows umgebung, punkt 2 gerne mit minecraft und dann punkt 5 wechseln auf httpx2»
+
+**Zusammenfassung:** Version 2.5.0. `entwicklung/TESTLISTE-WINDOWS.md` (Installation, Panel, Server, Werkstatt,
+Datenbank, Design, Update/Deinstallation zum Abhaken). Neuer Kundenauftrag «Minecraft-Server – Weltenarchiv»
+(betreiber, bauteam, spieler, besucher ★) mit Node- und Browser-Test, Tabelle in `docs/LEHRPERSONEN.md`.
+`requirements-dev.txt`: `httpx2` statt `httpx`, pytest ohne Warnung. Merge-Commit von PR #14 aus `main` in `develop`
+geholt, damit `main` wieder per Fast-Forward folgt.
+
 ## 2026-12-07 12:36 CET
 
 **Prompt:** «bitte deutsch»

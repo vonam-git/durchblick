@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 14:19 CET
+
+**Prompt:** «ja, durchspielen»
+
+**Zusammenfassung:** Minecraft-Variante mit Durchblick 2.5.0 ganz durchgespielt (Skript im privaten `m141-auftrag`,
+Platzhalter-Testdaten ohne Spieldaten): CSV gültig, 0 Fehler, 0 Warnungen, Duplikate erkannt, versteckte Dateien
+und Autor korrekt, Galerie 11 Bilder, keine Konsolenfehler. In Durchblick nichts geändert.
+
 ## 2026-12-07 14:14 CET
 
 **Prompt:** «ja, m141-auftrag nachführen mit minecraft»

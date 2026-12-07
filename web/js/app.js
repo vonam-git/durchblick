@@ -145,6 +145,7 @@
           <figcaption><div class="name">${esc(it.name)}</div><div class="folder">${esc(it.folder)}</div></figcaption>
         </figure>`;
       }).join('');
+      markiereKleineBilder(grid);
       grid.querySelectorAll('.gallery-item video').forEach(v => {
         const item = v.closest('.gallery-item');
         item.addEventListener('mouseenter', () => { v.play().catch(() => {}); });
@@ -153,6 +154,17 @@
         item.addEventListener('blur', () => { v.pause(); });
       });
     } catch (e) { msg.innerHTML = offline; grid.innerHTML = ''; }
+  }
+
+  /* Kleine Bilder (Skins, Icons, Pixel-Art) kantig statt verschwommen vergrössern */
+  const PIXEL_MAX = 128;
+  function markiereKleineBilder(root) {
+    root.querySelectorAll('img').forEach(img => {
+      const pruefe = () => {
+        if (img.naturalWidth && img.naturalWidth <= PIXEL_MAX && img.naturalHeight <= PIXEL_MAX) img.classList.add('pixelig');
+      };
+      if (img.complete) pruefe(); else img.addEventListener('load', pruefe, { once: true });
+    });
   }
 
   function mediaKind(type, path) {
@@ -196,6 +208,7 @@
         </div>
         <h2 style="margin-top:18px">Gepackte Daten (Base64)</h2>
         <pre class="raw">${esc(d.packed)}</pre>`;
+      markiereKleineBilder($('#dialog'));
       $('#btn-close').onclick = closeOverlay;
       $('#btn-settag').onclick = () => setTag(d.digest);
       $('#newtag').addEventListener('keydown', e => { if (e.key === 'Enter') setTag(d.digest); });

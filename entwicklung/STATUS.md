@@ -6,6 +6,15 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 14:23 CET
+
+**Prompt:** «ja, pixelated für kleine bilder machen»
+
+**Zusammenfassung:** Version 2.5.1. `web/js/app.js` setzt nach dem Laden die Klasse `pixelig` auf Bilder bis
+128 × 128 px (Galerie und Datensatz-Dialog, ohne Inline-Handler wegen CSP), `web/css/app.css` stellt sie mit
+`image-rendering: pixelated` dar, im Dialog 256 px breit. Browser-Test prüft die Klasse; Minecraft-Durchspielen:
+genau die drei 64×64-Skins kantig (Skript in `m141-auftrag` erfasst das jetzt).
+
 ## 2026-12-07 14:19 CET
 
 **Prompt:** «ja, durchspielen»

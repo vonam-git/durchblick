@@ -116,6 +116,11 @@ def main():
         page.wait_for_selector(".gallery-item img", timeout=20000)
         page.wait_for_timeout(800)
         n = page.locator(".gallery-item").count()
+        # kleine Bilder (bis 128 px) kantig, grössere normal
+        bilder = page.eval_on_selector_all(".gallery-item img", """i => i.filter(x => x.complete && x.naturalWidth)
+            .map(x => [x.naturalWidth, x.naturalHeight, x.classList.contains('pixelig')])""")
+        assert bilder and all(p == (w <= 128 and h <= 128) for w, h, p in bilder), bilder
+        print("Galerie: kleine Bilder kantig:", sum(p for _, _, p in bilder), "von", len(bilder))
         print("Galerie:", page.text_content("#gal-msg"))
         vid = page.locator(".gallery-item.is-video").first
         vid.hover()

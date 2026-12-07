@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.5.1 – Kleine Bilder kantig
+
+- Galerie und Datensatz-Dialog: Bilder bis 128 × 128 Pixel (z.B. Minecraft-Skins, Icons, Pixel-Art) werden kantig
+  statt verschwommen vergrössert (`image-rendering: pixelated`), im Dialog auf 256 Pixel Breite.
+- Der Browser-Test prüft, dass nur kleine Bilder so dargestellt werden.
+
 ## 2.5.0 – Kundenauftrag «Minecraft-Server»
 
 - Neuer Kundenauftrag «Minecraft-Server – Weltenarchiv» in der Werkstatt: Benutzer `betreiber`, `bauteam`,

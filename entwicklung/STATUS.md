@@ -6,6 +6,15 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 12:28 CET
+
+**Prompt:** «wie gehet es weiter»
+
+**Zusammenfassung:** Stand geprüft. Der letzte CI-Lauf auf `develop` (2026-12-04) war rot: `opentelemetry-api` 1.46.0
+vertrug sich nicht mit FastAPI 0.165.1 (`TypeError` in `get_logger`, alle API-Tests). Kein Fehler im eigenen Code;
+mit FastAPI 0.165.2 und opentelemetry-api 1.46.1 lokal alles grün, CI-Lauf neu gestartet: alle Jobs grün.
+Nächste Schritte siehe `CHECKLISTE.md` (Control Panel auf Windows/macOS testen, Valorant-Adapter, weitere Aufträge, Db2).
+
 ## 2026-12-04 18:44 CET
 
 **Prompt:** «für heute ok»

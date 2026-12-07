@@ -6,6 +6,14 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 14:14 CET
+
+**Prompt:** «ja, m141-auftrag nachführen mit minecraft»
+
+**Zusammenfassung:** Im privaten Repo `m141-auftrag` Variante `minecraft` (Blockwerk Sursee, eigenes Material, keine
+Spieldateien) mit Beispielklasse, README, `VORBEREITUNG.md` und Durchblick-Version 2.5.0 ergänzt, gepusht.
+Werte mit `web/js/auftraege.js` abgeglichen. Durchblick selbst unverändert.
+
 ## 2026-12-07 13:00 CET
 
 **Prompt:** «was ist offen»

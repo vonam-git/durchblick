@@ -6,6 +6,13 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-07 17:02 CET
+
+**Prompt:** «für heute ok»
+
+**Zusammenfassung:** Sitzung beendet. Stand: `main` und `develop` auf 2.5.1 (Release `v2.5.1`), m141-auftrag gepusht.
+Offen laut `CHECKLISTE.md`: Windows-Test nach `TESTLISTE-WINDOWS.md`, macOS-Test, weitere Aufträge, Db2, Valorant-Adapter.
+
 ## 2026-12-07 16:54 CET
 
 **Prompt:** «in protokoll schreiben und mir zeigen, wo ich auftrag und alles sehen kann wie ich testen muss, was ich den lernenden zeigen muss»

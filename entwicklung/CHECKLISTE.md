@@ -13,6 +13,7 @@ Offene und erledigte Punkte. Erledigtes mit `[x]` abhaken und nach unten verschi
 
 ## Erledigt
 
+- [x] M141 ohne Moodle: Abgaben, Material und Termine in deep-check (2.11.0); Durchblick-Doku nennt keine Lernplattform, nichts zu ändern (2026-12-08)
 - [x] Kundenauftrag «Minecraft-Server – Weltenarchiv» (2.5.0)
 - [x] TestClient auf `httpx2` umgestellt, keine Warnung mehr (2.5.0)
 - [x] Testliste für Windows geschrieben (`TESTLISTE-WINDOWS.md`, 2026-12-07)

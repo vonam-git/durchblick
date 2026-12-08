@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 12:15 CET
+
+**Prompt:** «bitte offene punkte anpassen bitte auch in der doku alles so anpassne, neu wird alles über deep-check laufen, moodle braucht es nicht mehr, dann die protokolierung der sitzung bitte nachziehen, dass ich egal in welchem claude code im repo weiterarbeiten kann»
+
+**Zusammenfassung:** deep-check 2.11.0 auf `develop` (Datei-Abgaben, Material, Einteilungen für DBMS und Abnahmetermine; Wiki M141 mit Abgaben LB1/LB3/LB4); in `~/m141-auftrag` Moodle abgelöst. Protokoll der ganzen Sitzung in `PROTOKOLL.md`, Querverweise in `CLAUDE.md` aller drei Repos. In Durchblick kein Code geändert. Offen in deep-check: Prüf-Bots, Merge, Plesk.
+
 ## 2026-12-08 09:34 CET
 
 **Prompt:** «mache alle offenen punkte, plesk mache ich selbst, beachte, deepcheck mache ich normalerweise in einem ander claude code, d..h bitte dort alles vermerken, dass ich dann am ursprünglichen ort noch andere dinge erweitern kann, ist das bereits so»

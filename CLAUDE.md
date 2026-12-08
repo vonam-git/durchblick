@@ -7,6 +7,10 @@ das Ergebnis in einer Weboberfläche, die sie mit eigenem CSS gestalten.
 
 ## Zuerst lesen
 
+> **Zusammenspiel:** Der M141-Auftrag liegt privat in `~/m141-auftrag` (Stand: `STATUS.md`, `CHECKLISTE.md`).
+> Werkstatt, Wiki `/m141`, Abgaben, Material, Termine und LB5 laufen in deep-check (`~/deep-check`, Stand:
+> `docs/Arbeitsprotokoll.md` und `docs/CHECKLISTE.md`), nicht in Moodle und nicht in Durchblick.
+
 1. `entwicklung/PROTOKOLL.md` (Sitzungen), `entwicklung/STATUS.md` (jeder Prompt, neueste oben) und
    `entwicklung/CHECKLISTE.md` (offene Punkte)
 2. `README.md` und `docs/LEHRPERSONEN.md`: Überblick, Installation, Verteilung an Lernende

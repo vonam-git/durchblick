@@ -318,6 +318,39 @@ m141-auftrag: `409540c` Variante Minecraft · `cc9feb7` Minecraft durchgespielt 
 
 ---
 
+## 2026-12-08 12:15 · M141 in deep-check: Werkstatt, Betrieb, echte DBMS, Abgaben ohne Moodle
+
+**Anfragen:** Arbeitsjournal, Projektplan, Reflexionsfragen und Theorietest in deep-check statt in Durchblick oder
+Moodle; Zeitplan pro Klasse (Schultag, Ferien, Feiertage); Auftrag direkt im Wiki mit Anleitungen und Bildern.
+M141 nach Modulidentifikation V4.0 ergänzen (Backup, Restore, Stored Procedures, Abnahmeprotokoll, Optimierung,
+Theorie mit Normen), Datenbankname ohne Geburtsdatum, Oracle aktuell halten. Prüf-Bots über deep-check, alle
+offenen Punkte (ohne Plesk). Zum Schluss: alles über deep-check, kein Moodle mehr, Protokolle so nachführen, dass
+in jedem Repo weitergearbeitet werden kann.
+
+**Ergebnis**
+
+- In Durchblick selbst kein Code geändert; nur Status-Einträge. Durchblick bleibt das Werkzeug der Lernenden
+  (CSV erzeugen, importieren, ansehen).
+- deep-check (`~/deep-check`, eigene Sitzung): 2.10.0 (Zeitplan, Projektplan, Arbeitsjournal, Wiki M141),
+  2.10.1 (Handlungsziele, Pakete 10–14, Theorie mit Normen), beide mit Prüf-Bots auf `main`. Auf `develop`:
+  2.10.2 (Befehle gegen echte DBMS) und 2.11.0 (Datei-Abgaben `art: datei`, Material, Einteilungen für DBMS und
+  Abnahmetermine). **Offen dort:** Prüf-Bots über `v2.10.1..develop`, dann Merge und Tag `v2.11.0`; Plesk mit
+  `client_max_body_size 48m;`.
+- m141-auftrag (`~/m141-auftrag`, privat): Bausteine Betrieb (`lb3.betrieb`), Theorie Betrieb, Testen und Abnahme,
+  CI `betrieb.yml` gegen neun DBMS-Images (monatlich), Musterlösung B1, Theorietest LB5 als JSON für deep-check,
+  Datenbankname `db_<klasse>_<nummer>`. Moodle abgelöst: Abgaben, Material und Termine über die Werkstatt,
+  Dateinamen ohne Namen.
+- Wo was weitergeht: deep-check → `docs/Arbeitsprotokoll.md` («Stand»), `docs/CHECKLISTE.md`;
+  m141-auftrag → `STATUS.md`, `CHECKLISTE.md`, `entwicklung/PROTOKOLL.md`, `CLAUDE.md` (Zusammenspiel);
+  Durchblick → dieser Ordner.
+
+**Commits:** Durchblick: `60317bf`, `0154b15`, `134bfc6`, `c363ecd`, `342df04`, `3548527` (Status) und der Commit
+mit diesem Eintrag. deep-check: `20731e8` 2.10.0 · `8ce5166` Prüf-Bots 2.10.0 · `c6f3858` 2.10.1 · `08267b5`
+Prüf-Bots 2.10.1 · `6d4f5dc` 2.10.2 · `4bc8a2b` 2.11.0. m141-auftrag: `0bc2bfa`, `5f1fc81`, `e729756`, `f4981e2`,
+`c764897`, `bd3bea4`, `f047d0a`, `76361b3`.
+
+---
+
 <!-- Vorlage für neue Einträge (oberhalb dieser Zeile einfügen):
 
 ## JJJJ-MM-TT HH:MM · Kurztitel

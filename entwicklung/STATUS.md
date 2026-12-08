@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 12:25 CET
+
+**Prompt:** «prüf bots und merge mache ich im anderen claude, aktuell sit es gut, ich prüfe mal danke»
+
+**Zusammenfassung:** Prüf-Bots und Merge von deep-check 2.11.0 macht Mark in der deep-check-Sitzung (vermerkt in `~/deep-check/docs/Arbeitsprotokoll.md`). Nichts geändert.
+
 ## 2026-12-08 12:15 CET
 
 **Prompt:** «bitte offene punkte anpassen bitte auch in der doku alles so anpassne, neu wird alles über deep-check laufen, moodle braucht es nicht mehr, dann die protokolierung der sitzung bitte nachziehen, dass ich egal in welchem claude code im repo weiterarbeiten kann»

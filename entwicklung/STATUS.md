@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 09:10 CET
+
+**Prompt:** «ja gerne» (Prüf-Bots über deep-check 2.10.1, dann Merge nach `main`)
+
+**Zusammenfassung:** Fünf Bots, Befunde in deep-check und `~/m141-auftrag` behoben; deep-check `main` und Tag `v2.10.1`. In Durchblick nichts geändert.
+
 ## 2026-12-08 08:57 CET
 
 **Prompt:** «https://www.modulbaukasten.ch/Module/141_4_Datenbanksystem%20in%20Betrieb%20nehmen.pdf gerne kannst du im auftrag zu den offenen themen, Backup, Restore, stored Procedures abnahmeprotokoll und optimierung noch ergänzen …»

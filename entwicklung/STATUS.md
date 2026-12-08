@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 08:19 CET
+
+**Prompt:** «ja gerne» (Prüf-Bots in deep-check, dann Merge)
+
+**Zusammenfassung:** Arbeit in deep-check (2.10.0 auf `main`, Tag `v2.10.0`) und `~/m141-auftrag`. In Durchblick nichts geändert.
+
 ## 2026-12-08 06:44 CET
 
 **Prompt:** «ja gerne, dann auch bedenken, dass zeitplan, eine klasse hat am dienstag schule, eine andere am Mittwoch, mal ist ein feiertag, mal sind ferien etc. dann ki erkennung kannst du weglassen, dann könntest du ja den auftrag grad direkt dort einbinden und alles vorbereiten, auch mit printscreens und anleitungen, dann auch mit verlinkungen zu den downlownloads zum arbeitsjorunal und allem, wäre das eine gute idee»

@@ -6,6 +6,13 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 06:44 CET
+
+**Prompt:** «ja gerne, dann auch bedenken, dass zeitplan, eine klasse hat am dienstag schule, eine andere am Mittwoch, mal ist ein feiertag, mal sind ferien etc. dann ki erkennung kannst du weglassen, dann könntest du ja den auftrag grad direkt dort einbinden und alles vorbereiten, auch mit printscreens und anleitungen, dann auch mit verlinkungen zu den downlownloads zum arbeitsjorunal und allem, wäre das eine gute idee»
+
+**Zusammenfassung:** Arbeit in deep-check (2.10.0 auf `develop`: Zeitplan, Projektplan, Arbeitsjournal, Wiki M141)
+und in `~/m141-auftrag`. Bildschirmfotos von Durchblick (E2E, erfundene Daten) im Wiki M141. In Durchblick nichts geändert.
+
 ## 2026-12-07 22:21 CET
 
 **Prompt:** «irgendwie soll Arbeitsjournal eingebunden werden, prüfe ob https://github.com/vonam-git/Deep-Check.git eine möglichkeit wär, das arbeitsjournal dort zu führen […] passt das in deep-check oder soll dass irgendwie anders eingebaut werden, der Theorietest kann auch direkt hier drin sein, vielleicht auch reflexionsfragen zu den arbeitspaketen»

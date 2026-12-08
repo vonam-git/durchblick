@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 09:34 CET
+
+**Prompt:** «mache alle offenen punkte, plesk mache ich selbst, beachte, deepcheck mache ich normalerweise in einem ander claude code, d..h bitte dort alles vermerken, dass ich dann am ursprünglichen ort noch andere dinge erweitern kann, ist das bereits so»
+
+**Zusammenfassung:** In `~/m141-auftrag`: CI gegen echte DBMS (Backup, Restore, Prozeduren, Musterlösung B1), Theorietest LB5, PostgreSQL 19. deep-check 2.10.2 auf `develop` mit Übergabe in `CLAUDE.md` und Arbeitsprotokoll (Prüf-Bots dort offen). In Durchblick nichts geändert.
+
 ## 2026-12-08 09:10 CET
 
 **Prompt:** «ja gerne» (Prüf-Bots über deep-check 2.10.1, dann Merge nach `main`)

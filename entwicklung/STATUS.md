@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-08 08:57 CET
+
+**Prompt:** «https://www.modulbaukasten.ch/Module/141_4_Datenbanksystem%20in%20Betrieb%20nehmen.pdf gerne kannst du im auftrag zu den offenen themen, Backup, Restore, stored Procedures abnahmeprotokoll und optimierung noch ergänzen …»
+
+**Zusammenfassung:** Arbeit in `~/m141-auftrag` (Bausteine Betrieb, Theorie mit Normen, Datenbankname ohne Geburtsdatum, Oracle 26ai, Versionsprüfung) und deep-check 2.10.1 auf `develop`. In Durchblick nichts geändert.
+
 ## 2026-12-08 08:19 CET
 
 **Prompt:** «ja gerne» (Prüf-Bots in deep-check, dann Merge)

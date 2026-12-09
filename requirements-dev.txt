@@ -1,6 +1,6 @@
 # Nur für Entwicklung und Prüfung (nicht für Lernende nötig)
 -r requirements.txt
-pytest>=8
+pytest>=9.2.0
 httpx2>=2.18.0       # TestClient von Starlette (Nachfolger von httpx)
 bandit>=1.9.4
 pip-audit>=2.10.1

@@ -5,7 +5,7 @@ uvicorn>=0.55.0
 pyyaml>=6.0.4
 # Datenbanktreiber (nur der verwendete wird wirklich gebraucht)
 pymysql>=1.2.4
-cryptography>=50.0.2  # MySQL 8: Anmeldung mit caching_sha2_password ohne TLS
+cryptography>=51.0.1  # MySQL 8: Anmeldung mit caching_sha2_password ohne TLS
 psycopg2-binary>=2.9.13
 pymssql>=2.4.6        # SQL Server direkt, ohne ODBC-Treiber
 oracledb>=26.2.0       # Oracle im Thin-Modus, ohne Instant Client

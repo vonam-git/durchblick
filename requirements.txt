@@ -1,6 +1,6 @@
 # Durchblick - benötigte Python-Module
 # Installation: python -m pip install -r requirements.txt
-fastapi>=0.100
+fastapi>=0.165.2
 uvicorn>=0.55.0
 pyyaml>=6.0.4
 # Datenbanktreiber (nur der verwendete wird wirklich gebraucht)

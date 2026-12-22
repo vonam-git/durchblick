@@ -13,10 +13,10 @@
    mode wird wie Pythons oct(st_mode) formatiert (0o1007xx).
    ============================================================ */
 const AUFTRAEGE = {
-  surseedata: {
-    titel: 'SurseeData AG – Dateiarchiv (Standard)',
-    kunde: 'SurseeData AG, IT-Dienstleister',
-    beschreibung: 'Abzug aus dem Dateiserver der SurseeData AG: Projektdateien, Bilder, Lizenzen und Spiele der Mitarbeitenden.',
+  surseedata: { // Kennung bleibt (gespeicherte Auswahl); Name seit 2.5.2 «Dateiwerk AG»
+    titel: 'Dateiwerk AG – Dateiarchiv (Standard)',
+    kunde: 'Dateiwerk AG, IT-Dienstleister',
+    beschreibung: 'Abzug aus dem Dateiserver der Dateiwerk AG: Projektdateien, Bilder, Lizenzen und Spiele der Mitarbeitenden.',
     benutzer: [
       { user: 'admin',    uid: 1001, group: 'admin_L',    gid: 99, mode: '0o100700', rolle: 'Administration: Lizenzen und Konfiguration' },
       { user: 'traeumer', uid: 1000, group: 'traeumer_L', gid: 98, mode: '0o100750', rolle: 'Projektleitung: Dokumente und Bilder', aliase: ['träumer'] },
@@ -29,7 +29,7 @@ const AUFTRAEGE = {
   },
   esport: {
     titel: 'eSport-Verein – Medienarchiv',
-    kunde: 'E-Sport-Verein (z.B. eSport Club Seetal)',
+    kunde: 'E-Sport-Verein (z.B. eSport Club Rheintal)',
     beschreibung: 'Medienarchiv eines E-Sport-Vereins: Skins, Clips und Item-Listen der Teams, Taktik des Coachs, Verträge des Vorstands.',
     benutzer: [
       { user: 'vorstand', uid: 2001, group: 'vorstand_L', gid: 201, mode: '0o100700', rolle: 'Vorstand: Verträge und Sponsoren (privat)' },
@@ -43,7 +43,7 @@ const AUFTRAEGE = {
   },
   fussball: {
     titel: 'Fussballverein – Saisonarchiv',
-    kunde: 'Fanclub oder Tippverein (z.B. Tippgemeinschaft Anstoss Sursee)',
+    kunde: 'Fanclub oder Tippverein (z.B. Tippgemeinschaft Anstoss Olten)',
     beschreibung: 'Saisonarchiv eines Fussball-Fanclubs: Vereinswappen, Spielpläne und Resultate, Tipps der Mitglieder, Protokolle des Präsidiums.',
     benutzer: [
       { user: 'praesident', uid: 3001, group: 'vorstand_L',   gid: 301, mode: '0o100700', rolle: 'Präsidium: Protokolle (privat)', aliase: ['präsident'] },
@@ -57,7 +57,7 @@ const AUFTRAEGE = {
   },
   minecraft: {
     titel: 'Minecraft-Server – Weltenarchiv',
-    kunde: 'Community-Server einer Klasse oder eines Jugendtreffs (z.B. Blockwerk Sursee)',
+    kunde: 'Community-Server einer Klasse oder eines Jugendtreffs (z.B. Blockwerk Langenthal)',
     beschreibung: 'Archiv eines Minecraft-Community-Servers: eigene Skins, Screenshots und Welten der Spielenden, Baupläne des Bauteams, Konfiguration und Backups des Betreibers.',
     benutzer: [
       { user: 'betreiber', uid: 4001, group: 'betrieb_L', gid: 401, mode: '0o100700', rolle: 'Serverbetrieb: Konfiguration, Whitelist, Backups (privat)' },

@@ -150,7 +150,7 @@ Server kurz starten und `/api/status` abfragen, Stand und nächsten Schritt zusa
 
 **Anfrage:** Den bisherigen, unübersichtlichen M141-Auftrag (Moodle-Text mit `gna` und `Datensatzgenerator.py`)
 neu und modular aufbauen, mit Durchblick als Werkzeug. Kundenauftrag austauschbar, pro Klasse andere Datensätze,
-Varianten SurseeData (bisher) und Fortnite (DataGrappler), später weitere. Durchblick soll an alle gängigen
+Varianten Dateiwerk (bisher) und Fortnite (DataGrappler), später weitere. Durchblick soll an alle gängigen
 Gratis-DBMS anbinden: SQLite, SQL Server, PostgreSQL, MariaDB, MySQL, Oracle, evtl. Firebird und weitere.
 
 **Ergebnis**
@@ -233,7 +233,7 @@ beschreiben; DataGrappler auf aktuelle Ubuntu- und Python-Versionen setzen und p
 
 **Ergebnis**
 
-- `web/js/auftraege.js`: SurseeData (Standard, unverändert), eSport-Verein (vorstand, coach, gamer, media),
+- `web/js/auftraege.js`: Dateiwerk (Standard, unverändert), eSport-Verein (vorstand, coach, gamer, media),
   Fussballverein (praesident, kassier, mitglied, gast) mit uid/gid, Rechten, Rollen und eigenen versteckten Pfaden.
   Werkstatt: Auswahl oben + Tabelle; Schritt 1 Benutzerliste, Schritt 2 Besitzer/Rechte/versteckte Pfade, Schritt 3
   gleiche Regeln und Hinweis bei CSV eines anderen Auftrags. `docs/` nennt keine versteckten Pfade (Lösung schützen).
@@ -306,7 +306,7 @@ und Übersicht, wo Auftrag, Tests und Material für die Lernenden liegen.
   Merge-Commit von PR #14 nach `develop` geholt, damit `main` wieder per Fast-Forward folgt.
 - 2.5.1: Bilder bis 128 px in Galerie und Dialog mit `image-rendering: pixelated` (Klasse `pixelig`, per JS
   wegen CSP), im Dialog 256 px breit.
-- m141-auftrag: Variante `minecraft` (Blockwerk Sursee, nur eigenes Material, keine Spieldateien), Beispielklasse
+- m141-auftrag: Variante `minecraft` (Blockwerk Langenthal, nur eigenes Material, keine Spieldateien), Beispielklasse
   INP2XD, README und `VORBEREITUNG.md`; Testdaten-Skript `werkzeuge/minecraft_testdaten.py`, `durchspielen.py` mit
   `minecraft`. Ganz durchgespielt: 0 Fehler, 0 Warnungen, Duplikate, versteckte Dateien, Autor, Galerie, Skins kantig.
 - Releases v2.5.0 und v2.5.1 durch die CI veröffentlicht.
@@ -348,6 +348,20 @@ in jedem Repo weitergearbeitet werden kann.
 mit diesem Eintrag. deep-check: `20731e8` 2.10.0 · `8ce5166` Prüf-Bots 2.10.0 · `c6f3858` 2.10.1 · `08267b5`
 Prüf-Bots 2.10.1 · `6d4f5dc` 2.10.2 · `4bc8a2b` 2.11.0. m141-auftrag: `0bc2bfa`, `5f1fc81`, `e729756`, `f4981e2`,
 `c764897`, `bd3bea4`, `f047d0a`, `76361b3`.
+
+---
+
+## 2026-12-22 09:25 · 2.5.2 Kundennamen an verschiedenen Orten
+
+**Anfrage:** Orte der erfundenen Kunden variabel statt immer derselbe Ort (wie in deep-check 2.29.2 und m141-auftrag); Durchblick umbenennen und ausliefern.
+
+**Ergebnis**
+
+- `web/js/auftraege.js`: Standardauftrag «Dateiwerk AG – Dateiarchiv (Standard)», Beispielnamen eSport Club Rheintal, Tippgemeinschaft Anstoss Olten, Blockwerk Langenthal; Kennung `surseedata` bleibt (gespeicherte Auswahl, Tests).
+- `docs/LEHRPERSONEN.md`, CHANGELOG, CLAUDE.md (ohne Schulnamen), Protokoll und Status neutral formuliert. Node-Test prüft die Namen.
+- Version 2.5.2 (`APP_VERSION`, Installer). `scripts/pruefen.sh` grün (pip-audit lokal nicht möglich, läuft in der CI).
+
+**Commits:** siehe `git log` (2.5.2)
 
 ---
 

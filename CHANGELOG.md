@@ -1,5 +1,11 @@
 # Änderungen
 
+## 2.5.2 – Kundennamen an verschiedenen Orten
+
+- Werkstatt: Der Standardauftrag heisst «Dateiwerk AG – Dateiarchiv (Standard)»; die Beispielnamen der anderen Aufträge
+  nennen verschiedene Orte (eSport Club Rheintal, Tippgemeinschaft Anstoss Olten, Blockwerk Langenthal).
+  Benutzer, Rechte und versteckte Pfade sind unverändert; eine gespeicherte Auswahl gilt weiter.
+
 ## 2.5.1 – Kleine Bilder kantig
 
 - Galerie und Datensatz-Dialog: Bilder bis 128 × 128 Pixel (z.B. Minecraft-Skins, Icons, Pixel-Art) werden kantig
@@ -63,7 +69,7 @@
 ## 2.3 – Kundenaufträge in der Werkstatt
 
 - **Kundenauftrag wählen** (oben in der Werkstatt): Er legt Benutzer, Gruppen, uid/gid und Rechte im Archiv fest
-  und wo die versteckten Geburtstagsdateien liegen. Neu neben «SurseeData AG» (Standard, unverändert):
+  und wo die versteckten Geburtstagsdateien liegen. Neu neben «Dateiwerk AG» (Standard, unverändert):
   «eSport-Verein – Medienarchiv» (vorstand, coach, gamer, media) und «Fussballverein – Saisonarchiv»
   (praesident, kassier, mitglied, gast). Eine Tabelle zeigt pro Benutzer uid, Gruppe, Rechte und Rolle.
 - Schritt 1 bietet die Benutzer des Auftrags an, Schritt 2 vergibt Besitzer und Rechte danach, Schritt 3 prüft

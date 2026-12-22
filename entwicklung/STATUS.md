@@ -6,6 +6,12 @@ Dieser Ordner gehört nicht in die Version für Lernende.
 
 ---
 
+## 2026-12-22 09:25 CET
+
+**Prompt:** «ja, durchblick umbenennen und ausliefern»
+
+**Zusammenfassung:** 2.5.2: Kundennamen an verschiedenen Orten (Dateiwerk AG statt bisheriger Name), Kennung unverändert; danach `main` nachgezogen, Installer baut die CI. Im privaten Repo `m141-auftrag` den Auftragstitel nachführen.
+
 ## 2026-12-08 12:25 CET
 
 **Prompt:** «prüf bots und merge mache ich im anderen claude, aktuell sit es gut, ich prüfe mal danke»
@@ -95,7 +101,7 @@ und Autor korrekt, Galerie 11 Bilder, keine Konsolenfehler. In Durchblick nichts
 
 **Prompt:** «ja, m141-auftrag nachführen mit minecraft»
 
-**Zusammenfassung:** Im privaten Repo `m141-auftrag` Variante `minecraft` (Blockwerk Sursee, eigenes Material, keine
+**Zusammenfassung:** Im privaten Repo `m141-auftrag` Variante `minecraft` (Blockwerk Langenthal, eigenes Material, keine
 Spieldateien) mit Beispielklasse, README, `VORBEREITUNG.md` und Durchblick-Version 2.5.0 ergänzt, gepusht.
 Werte mit `web/js/auftraege.js` abgeglichen. Durchblick selbst unverändert.
 
@@ -289,7 +295,7 @@ und m141-auftrag (`bauen.py` bricht unter 3.11 ab); globale Regel in der persön
 **Prompt:** «du kannst gerne die bentuzer ung benutzergruppen pro auftrag und so passend irgendwie anpassen und dann auch die daten beim genreriene so beschreiben, entsprechend den kundenaufträgen, damit dass irgendwie sinn macht, data grappler kaönntest du versionen auf aktuelle versionen setzen ubuntu und python das aktuelle enhemen und prüfen dassa es immer aktueles nimmt»
 
 **Zusammenfassung:** Version 2.3 «Kundenaufträge in der Werkstatt»: neue Datei `web/js/auftraege.js` mit drei
-Aufträgen (SurseeData unverändert, eSport-Verein, Fussballverein) – Benutzer, uid, Gruppen, gid, Rechte, Rollen und
+Aufträgen (Dateiwerk unverändert, eSport-Verein, Fussballverein) – Benutzer, uid, Gruppen, gid, Rechte, Rollen und
 Ablage der versteckten Geburtstagsdateien. Auswahl oben in der Werkstatt mit Tabelle (Benutzer/Rolle), gilt für
 Schritt 1–3 und wird gemerkt; Prüfung meldet CSV eines anderen Auftrags. Tests: Node-Test `auftraege.test.mjs`,
 `test_web.py`, Browsertest (Playwright) mit Auftrag Fussball und falschem Auftrag – alles grün. Doku (Anleitung,
@@ -313,7 +319,7 @@ und dann alels pushen was nötig in allen projekten die du machst, immer alles i
 **Prompt:** «braucht es für durchblick noch neue kundendaten?»
 
 **Zusammenfassung:** Nein, Durchblick ist datenunabhängig (Kundenmodell «dateiarchiv», beliebige Dateien).
-Kundenvarianten leben in `m141-auftrag` (SurseeData, Fortnite); dort sind zwei weitere Varianten offen
+Kundenvarianten leben in `m141-auftrag` (Dateiwerk, Fortnite); dort sind zwei weitere Varianten offen
 (Minecraft, Fussball, Pokémon), Daten via DataGrappler. Veraltete Punkte in `m141-auftrag` gefunden (Oracle/Firebird/MySQL 8 schon in 2.2).
 
 ## 2026-12-02 13:03 CET

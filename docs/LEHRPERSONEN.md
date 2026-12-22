@@ -23,7 +23,7 @@ Gruppen, uid/gid, Rechte und die Ablage der versteckten Geburtstagsdateien fest,
 
 | Auftrag | Benutzer (Standard ★) | passt zu |
 |---|---|---|
-| SurseeData AG – Dateiarchiv (Standard) | admin, traeumer ★, gamer, coder | bisheriger Auftrag, unverändert |
+| Dateiwerk AG – Dateiarchiv (Standard) | admin, traeumer ★, gamer, coder | bisheriger Auftrag, unverändert |
 | eSport-Verein – Medienarchiv | vorstand, coach, gamer, media ★ | Fortnite-Rohdaten (DataGrappler) |
 | Fussballverein – Saisonarchiv | praesident, kassier, mitglied, gast ★ | Fussball-Rohdaten (DataGrappler) |
 | Minecraft-Server – Weltenarchiv | betreiber, bauteam, spieler, besucher ★ | eigene Skins, Screenshots und Welten der Lernenden |

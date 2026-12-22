@@ -11,6 +11,7 @@ const run = code => vm.runInContext(code, ctx);
 
 const keys = run('Object.keys(AUFTRAEGE)');
 assert.ok(keys.includes('surseedata') && keys.length >= 4, 'mindestens vier Aufträge');
+assert.ok(!/Sursee|Seetal/.test(run('JSON.stringify(AUFTRAEGE)')), 'Namen ohne den bisherigen Ort (2.5.2)');
 
 for (const k of keys) {
   const a = run(`AUFTRAEGE[${JSON.stringify(k)}]`);

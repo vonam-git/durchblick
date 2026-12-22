@@ -1,7 +1,7 @@
 # CLAUDE.md – Hinweise für Claude Code
 
 Durchblick ist ein Lern-Tool für **Modul 141 «Datenbanksysteme in Betrieb nehmen»**
-(BBZW Luzern, Informatiker/in Plattformentwicklung EFZ, ICT-Fachfrau/-mann EFZ).
+(Berufsfachschule, Informatiker/in Plattformentwicklung EFZ, ICT-Fachfrau/-mann EFZ).
 Lernende erzeugen aus Rohdaten eine CSV, importieren sie in ihre Datenbank und sehen
 das Ergebnis in einer Weboberfläche, die sie mit eigenem CSS gestalten.
 
